@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goethe B1 Wortschatz</title>
+<meta name="description" content="2877 Wörter der Goethe-B1-Wortliste mit arabischer Bedeutung, 80 pro Tag, mit Aussprache und YouGlish.">
+<meta name="theme-color" content="#15171c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171c,#eef0f4);--mute:light-dark(#5b6170,#a3a9b6);--line:light-dark(#e3e5ea,#2a2e37);--card:light-dark(#f4f5f8,#1a1d24);--gold:#ffcf1f;--ok:light-dark(#127a45,#4cd18b);--bad:light-dark(#c4261d,#ff7b73)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#15171c;color:#fff;padding:18px 0 0}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.flag{display:flex;height:6px;margin-bottom:14px;width:120px}.flag i{flex:1}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.sub{color:#c9ccd4;margin:0 0 14px}
+.syncb{flex:none;border:2px solid #3a3f4b;background:#262a33;color:#fff;border-radius:12px;padding:8px 12px;min-height:44px;font-size:14px;display:flex;gap:8px;align-items:center}
+.syncb i{width:10px;height:10px;border-radius:50%;background:#6b7280;display:inline-block}
+.syncb.on i{background:#4cd18b}.syncb.err i{background:#ff7b73}.syncb.busy i{background:var(--gold)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+.day{flex:none;scroll-snap-align:start;width:112px;border:0;border-radius:12px;padding:10px 10px 8px;background:#262a33;color:#fff;text-align:start;min-height:78px}
+.day b{display:block;font-size:15px}.day small{display:block;font-size:12px;color:#aab0bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .pb{height:5px;border-radius:3px;background:#3a3f4b;margin-top:6px;overflow:hidden}.day .pb i{display:block;height:100%;background:var(--gold)}
+.day[aria-pressed=true]{background:var(--gold);color:#15171c}.day[aria-pressed=true] small{color:#3b3f48}.day[aria-pressed=true] .pb{background:#e0b200}.day[aria-pressed=true] .pb i{background:#15171c}
+.day.done b::after{content:" ✓"}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="flag" aria-hidden="true"><i style="background:#000"></i><i style="background:#d2001a"></i><i style="background:#ffcf1f"></i></div>
+    <h1>Goethe B1 Wortschatz</h1>
+   </div>
+   <button class="syncb" id="syncBtn" type="button"><i></i><span id="syncTxt">Sync einrichten</span></button>
+  </div>
+  <p class="sub" id="sub">Die Wortliste von Goethe/ÖSD · 80 Wörter pro Tag · mit arabischer Bedeutung · <span class="ar">كلمات مستوى B1</span></p>
+  <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
+ </div>
+</header>
+
+<style>
+nav.tools{border-bottom:1px solid var(--line);padding:12px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px 14px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.navd{display:flex;gap:6px;margin-inline-start:auto}
+.navd button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+</style>
+<nav class="tools">
+ <div class="wrap bar">
+  <div class="seg" id="modes" role="group" aria-label="Übung">
+   <button data-m="list">Wortliste</button>
+   <button data-m="cards">Lernkarten</button>
+   <button data-m="mean">Quiz DE → AR</button>
+   <button data-m="back">Quiz AR → DE</button>
+   <button data-m="write">Schreiben</button>
+   <button data-m="find">Suchen</button>
+  </div>
+  <div class="navd"><button id="prev" aria-label="Vorheriger Tag">‹</button><button id="next" aria-label="Nächster Tag">›</button></div>
+ </div>
+</nav>
+
+<style>
+main{padding:20px 0 56px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:14px;color:var(--mute);font-size:15px}
+.stats b{color:var(--ink);font-size:20px}
+.prog{flex:1 1 200px;height:10px;background:var(--card);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.stage{background:var(--card);border-radius:20px;padding:clamp(16px,4vw,36px);min-height:380px;display:flex;flex-direction:column;gap:16px}
+.tag{font-size:14px;color:var(--mute)}
+.big{font-size:clamp(28px,6vw,46px);line-height:1.1;font-weight:700;margin:0;overflow-wrap:anywhere}
+.forms{color:var(--mute);font-size:17px;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:60px;font-size:19px;text-align:center}
+.opt.ar{font-size:22px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{border-radius:14px;padding:14px 16px;background:var(--bg);border-left:6px solid var(--ok)}
+.fb.no{border-left-color:var(--bad)}.fb p{margin:2px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:500;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.btn.g{background:var(--ok);color:#fff}.btn.r{background:var(--bad);color:#fff}
+.flip{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:26px 20px;min-height:220px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flip .ar{font-size:34px;font-weight:700}
+.inp{display:flex;flex-wrap:wrap;gap:10px}
+.inp input{flex:1 1 260px;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.keys{display:flex;gap:6px}
+.keys button{width:48px;height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:20px}
+.kbd{font-size:13px;color:var(--mute)}
+.reg{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--mute);margin-inline-start:6px;vertical-align:2px;font-weight:500}
+table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.w{font-weight:700}td.w small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+td.art{text-align:right}td.art .ar{font-size:19px}
+td.art.hide .ar{visibility:hidden}td.art.hide{background:var(--card);border-radius:8px;cursor:pointer}
+td.art.hide::after{content:"zeigen";color:var(--mute);font:13px Lexend,sans-serif}
+.dots{white-space:nowrap}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line);margin-inline-end:3px}
+.dots i.on{background:var(--ok)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px}
+.srch{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px;width:100%}
+.note{font-size:13px;color:var(--mute);margin:0}
+.say,.yg{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink);padding:0 8px}
+.acts{white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font:400 13px Lexend,sans-serif}.stack td:empty{display:none}td.art{text-align:start}}
+</style>
+<main>
+ <div class="wrap">
+  <div class="stats" id="stats"></div>
+  <section class="stage" id="stage" aria-live="polite"><p>Wortliste wird geladen …</p></section>
+  <p class="note" style="margin-top:14px">Quelle der Wörter: Goethe-Zertifikat B1, Wortliste (Goethe-Institut/ÖSD). Arabische Bedeutungen kurz und ohne Gewähr; Regionalwörter (A = Österreich, CH = Schweiz) sind markiert. 🔊 liest das Wort auf Deutsch vor, ▶ zeigt es in echten deutschen Videos (YouGlish).</p>
+ </div>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#000a}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:20px}
+.dx{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+.db{padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#ygw{min-height:360px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.steps{margin:0;padding-inline-start:20px}.steps li{margin:4px 0}
+.msg{border-radius:12px;padding:10px 14px;background:var(--card)}
+</style>
+<dialog id="ygDlg" aria-labelledby="ygTitle">
+ <div class="dh"><h2 id="ygTitle">YouGlish</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
+ <div class="db">
+  <div id="ygw"></div>
+  <p class="note" id="ygNote">Powered by <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a> · Videos von YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube-Nutzungsbedingungen</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutz</a></p>
+ </div>
+</dialog>
+
+<dialog id="syncDlg" aria-labelledby="syncTitle">
+ <div class="dh"><h2 id="syncTitle">Fortschritt synchronisieren</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
+ <div class="db">
+  <p style="margin:0">Dein Fortschritt wird in einem <b>privaten GitHub Gist</b> gespeichert. Gib auf Windows und auf Android denselben Token ein, dann haben beide Geräte denselben Stand. <span class="ar" style="display:block">دخّل نفس الـ token فـ Windows وفـ Android باش يتزامن التقدّم ديالك.</span></p>
+  <ol class="steps">
+   <li>Öffne <a href="https://github.com/settings/tokens/new?scopes=gist&description=B1%20Wortschatz" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (Token classic).</li>
+   <li>Nur das Häkchen <b>gist</b> setzen, Ablaufdatum wählen, „Generate token“ klicken.</li>
+   <li>Token kopieren und hier einfügen.</li>
+  </ol>
+  <div class="field"><label for="tok">GitHub-Token (nur „gist“)</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…"></div>
+  <div class="row"><button class="btn" type="button" id="tokSave">Speichern und synchronisieren</button><button class="btn alt" type="button" id="syncNow">Jetzt synchronisieren</button><button class="btn alt" type="button" id="tokDel">Token entfernen</button></div>
+  <p class="msg" id="syncMsg">Noch nicht eingerichtet.</p>
+  <p class="note">Der Token bleibt nur auf diesem Gerät gespeichert und wird nur an api.github.com geschickt. Er darf nur Gists lesen und schreiben.</p>
+ </div>
+</dialog>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const PER=80, FILE='b1-progress.json';
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st=$('stage'),statsEl=$('stats');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let W=[],DAYS=0;
+let M=ls.get('gb1-m',{});          // word index -> level 0..3
+let DT=ls.get('gb1-dt',{});        // day -> time of last change (ms)
+let S=Object.assign({day:0,mode:'list',hideAr:false},ls.get('gb1-s',{}));
+let G=Object.assign({token:'',gist:''},ls.get('gb1-g',{}));
+let score={r:0,t:0},streak=0,cur=null,last=null,done=false,resetArm=false;
+
+const lvl=i=>M[i]||0;
+const dayOf=i=>Math.floor(i/PER);
+const dayIdx=d=>{const a=[];for(let i=d*PER;i<Math.min(W.length,(d+1)*PER);i++)a.push(i);return a};
+function saveLocal(){ls.set('gb1-m',M);ls.set('gb1-dt',DT);ls.set('gb1-s',S)}
+function changed(i){DT[dayOf(i)]=Date.now();saveLocal();schedulePush()}
+
+/* ---------- GitHub Gist sync ---------- */
+let pushT=null,syncing=false;
+function setSync(state,txt){const b=$('syncBtn');b.className='syncb '+state;$('syncTxt').textContent=txt}
+function syncMsg(t){$('syncMsg').textContent=t}
+async function gh(path,opt={}){
+ const r=await fetch('https://api.github.com'+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+G.token,...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
+ return r.status===204?null:r.json();
+}
+const payload=()=>JSON.stringify({v:1,m:M,dt:DT,saved:new Date().toISOString()});
+async function findGist(){
+ for(let page=1;page<=5;page++){const list=await gh(`/gists?per_page=100&page=${page}`);
+  const g=list.find(x=>x.files&&x.files[FILE]);if(g)return g.id;if(list.length<100)break}
+ return '';
+}
+function merge(remote){
+ let took=false;
+ const rdt=remote?.dt||{},rm=remote?.m||{};
+ for(let d=0;d<DAYS;d++){
+  if((rdt[d]||0)>(DT[d]||0)){dayIdx(d).forEach(i=>{if(rm[i])M[i]=rm[i];else delete M[i]});DT[d]=rdt[d];took=true}
+ }
+ return took;
+}
+async function sync(){
+ if(!G.token||syncing||!W.length)return;
+ syncing=true;setSync('busy','Synchronisiere …');
+ try{
+  if(!G.gist){G.gist=await findGist();ls.set('gb1-g',G)}
+  if(!G.gist){
+   const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Goethe B1 Wortschatz – Fortschritt',public:false,files:{[FILE]:{content:payload()}}})});
+   G.gist=g.id;ls.set('gb1-g',G);
+  }else{
+   const g=await gh('/gists/'+G.gist);
+   let remote=null;const f=g.files?.[FILE];
+   if(f){let txt=f.content;if(f.truncated&&f.raw_url)txt=await (await fetch(f.raw_url)).text();try{remote=JSON.parse(txt)}catch(e){}}
+   const took=merge(remote);saveLocal();
+   if(took){renderDays();stats();if(S.mode==='list')R.list()}
+   const needPush=JSON.stringify(remote?.dt||{})!==JSON.stringify(DT)||JSON.stringify(remote?.m||{})!==JSON.stringify(M);
+   if(needPush)await gh('/gists/'+G.gist,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:payload()}}})});
+  }
+  const t=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  setSync('on','Synchronisiert '+t);syncMsg('Alles synchronisiert um '+t+'. Gist: '+G.gist);
+ }catch(e){
+  const m=e.status===401?'Token ungültig oder abgelaufen.':e.status===403||e.status===404?'Kein Zugriff: Hat der Token das Häkchen „gist“?':navigator.onLine?'Synchronisieren hat nicht geklappt.':'Offline – wird später synchronisiert.';
+  if(e.status===404){G.gist='';ls.set('gb1-g',G)}
+  setSync('err','Sync-Fehler');syncMsg(m);
+ }
+ syncing=false;
+}
+function schedulePush(){if(!G.token)return;clearTimeout(pushT);pushT=setTimeout(sync,4000)}
+$('syncBtn').onclick=()=>{$('tok').value=G.token?'••••••••':'';$('syncDlg').showModal()};
+$('tokSave').onclick=()=>{const v=$('tok').value.trim();if(!v||v.startsWith('••')){syncMsg('Bitte einen Token einfügen.');return}G.token=v;G.gist='';ls.set('gb1-g',G);$('tok').value='••••••••';sync()};
+$('syncNow').onclick=()=>{if(!G.token){syncMsg('Zuerst einen Token speichern.');return}sync()};
+$('tokDel').onclick=()=>{G={token:'',gist:''};ls.set('gb1-g',G);$('tok').value='';setSync('','Sync einrichten');syncMsg('Token entfernt. Der Fortschritt bleibt auf diesem Gerät.')};
+document.addEventListener('visibilitychange',()=>{if(G.token){if(document.visibilityState==='hidden'&&pushT){clearTimeout(pushT);pushT=null;sync()}else if(document.visibilityState==='visible')sync()}});
+addEventListener('online',()=>{if(G.token)sync()});
+document.querySelectorAll('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+/* ---------- speech + YouGlish ---------- */
+const clean=t=>t.replace(/\(.*?\)/g,'').split('/')[0].replace(/[-!…]+$/,'').replace(/\s+/g,' ').trim();
+const ytWord=w=>clean(w[0]).replace(/^(der|die|das|sich)\s+/,'');
+let deVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>x.lang==='de-DE'&&/google|natural|online|microsoft/i.test(x.name))||v.find(x=>x.lang==='de-DE')||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(raw){try{const u=new SpeechSynthesisUtterance(clean(raw));u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+let ygWidget=null,ygLoading=false,ygPending=null;
+window.onYouglishAPIReady=function(){
+ try{ygWidget=new YG.Widget('ygw',{components:92,autoStart:1,captionSize:22,restrictionMode:0});if(ygPending){ygWidget.fetch(ygPending,'German');ygPending=null}}
+ catch(e){$('ygw').innerHTML='<p class="msg">YouGlish konnte nicht starten.</p>'}
+};
+function openYG(i){
+ const q=ytWord(W[i]);$('ygTitle').textContent='YouGlish: '+q;$('ygDlg').showModal();
+ if(ygWidget){ygWidget.fetch(q,'German');return}
+ ygPending=q;
+ if(!ygLoading){ygLoading=true;const s=document.createElement('script');s.src='https://youglish.com/public/emb/widget.js';s.async=true;
+  s.onerror=()=>{ygLoading=false;$('ygw').innerHTML='<p class="msg">YouGlish ist gerade nicht erreichbar (keine Internetverbindung?).</p>'};document.body.appendChild(s)}
+}
+$('ygDlg').addEventListener('close',()=>{try{ygWidget&&ygWidget.pause&&ygWidget.pause()}catch(e){}});
+
+/* ---------- learning ---------- */
+const formsTxt=w=>w[1]?(/^[-¨]/.test(w[1])?'Plural: '+(w[1]==='-'?'– (wie Singular)':w[1]):w[1]):'';
+const regTag=w=>w[4]?`<span class="reg">${esc(w[4])}</span>`:'';
+const pool=()=>dayIdx(S.day);
+function pick(){
+ const P=pool().filter(i=>i!==last);let tot=0;const wt=P.map(i=>{const k=4-Math.min(3,lvl(i));tot+=k*k;return k*k});
+ let r=Math.random()*tot;for(let j=0;j<P.length;j++){r-=wt[j];if(r<=0)return last=P[j]}
+ return last=P[P.length-1];
+}
+function mark(i,ok){M[i]=Math.max(0,Math.min(3,lvl(i)+(ok?1:-1)));if(!M[i])delete M[i];score.t++;if(ok){score.r++;streak++}else streak=0;changed(i);stats();renderDayBar(S.day)}
+const learned=d=>dayIdx(d).filter(i=>lvl(i)>=3).length;
+function stats(){
+ const P=pool(),m=P.filter(i=>lvl(i)>=3).length,all=W.filter((w,i)=>lvl(i)>=3).length;
+ statsEl.innerHTML=`<span>Tag <b>${S.day+1}</b> / ${DAYS}</span><span>Heute gelernt <b>${m}</b> / ${P.length}</span><span>Gesamt <b>${all}</b> / ${W.length}</span><span>Richtig <b>${score.r}</b> / ${score.t} · Serie <b>${streak}</b></span><div class="prog" aria-hidden="true"><i style="width:${P.length?m/P.length*100:0}%"></i></div>`;
+}
+function renderDays(){
+ $('days').innerHTML=Array.from({length:DAYS},(_,d)=>{const a=dayIdx(d),l=learned(d);
+  return `<button class="day ${l===a.length?'done':''}" data-d="${d}" aria-pressed="${d===S.day}"><b>Tag ${d+1}</b><small>${esc(W[a[0]][0])} – ${esc(W[a[a.length-1]][0])}</small><div class="pb"><i style="width:${l/a.length*100}%"></i></div></button>`}).join('');
+}
+function renderDayBar(d){const b=document.querySelector(`.day[data-d="${d}"]`);if(!b)return;const a=dayIdx(d),l=learned(d);b.querySelector('.pb i').style.width=l/a.length*100+'%';b.classList.toggle('done',l===a.length)}
+function setDay(d){S.day=Math.max(0,Math.min(DAYS-1,d));last=null;saveLocal();document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===S.day));document.querySelector(`.day[data-d="${S.day}"]`)?.scrollIntoView({block:'nearest',inline:'center'});go()}
+const sayBtn=(i,small)=>`<button class="${small?'say':'btn alt'}" type="button" data-say="${i}" aria-label="Aussprache anhören">${small?'🔊':'🔊 Hören'}</button>`;
+const ygBtn=(i,small)=>`<button class="${small?'yg':'btn alt'}" type="button" data-yg="${i}" aria-label="In YouGlish-Videos anhören">${small?'▶':'▶ YouGlish'}</button>`;
+const full=i=>{const w=W[i];return `<p><b>${esc(w[0])}</b>${regTag(w)} · <span class="ar">${esc(w[2])}</span></p>${formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}${w[3]?`<p class="forms">${esc(w[3])}</p>`:''}`};
+function feedback(ok,i,extra=''){
+ done=true;
+ st.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'':'no'}"><p><b>${ok?'Richtig!':'Leider falsch.'}</b> ${extra}</p>${full(i)}</div><div class="row"><button class="btn" id="nx">Weiter →</button>${sayBtn(i)}${ygBtn(i)}</div>`);
+ const b=$('nx');b.onclick=go;b.focus();
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-say]');if(s){speak(W[+s.dataset.say][0]);return}
+ const y=e.target.closest('[data-yg]');if(y){openYG(+y.dataset.yg);return}
+ const h=e.target.closest('td.art.hide');if(h)h.classList.remove('hide');
+});
+
+const R={
+list(){
+ const P=pool();
+ st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">Tag ${S.day+1}: ${P.length} Wörter lesen und lernen · tippe auf ein Wort für die Lernkarte</span>
+ <label class="chk"><input type="checkbox" id="hideAr" ${S.hideAr?'checked':''}> Arabisch verdecken</label></div>
+ <table class="stack"><thead><tr><th>#</th><th>Wort</th><th>Arabisch</th><th>Hören</th><th>Stand</th></tr></thead><tbody>
+ ${P.map(i=>{const w=W[i];return `<tr><td>${i+1}</td><td class="w"><button class="lw" data-i="${i}" style="all:unset;cursor:pointer">${esc(w[0])}</button>${regTag(w)}${formsTxt(w)?`<small>${esc(formsTxt(w))}</small>`:''}${w[3]?`<small>${esc(w[3])}</small>`:''}</td><td class="art ${S.hideAr?'hide':''}"><span class="ar">${esc(w[2])}</span></td><td class="acts">${sayBtn(i,1)} ${ygBtn(i,1)}</td><td class="dots">${[1,2,3].map(n=>`<i class="${lvl(i)>=n?'on':''}"></i>`).join('')}</td></tr>`}).join('')}
+ </tbody></table>
+ <div class="row"><button class="btn" id="toCards">Mit Lernkarten üben →</button><button class="btn alt" id="allKnown">Alle als gelernt markieren</button><button class="btn alt" id="rs">Tag zurücksetzen</button></div>`;
+ $('hideAr').onchange=e=>{S.hideAr=e.target.checked;saveLocal();R.list()};
+ $('toCards').onclick=()=>{S.mode='cards';setUI();go()};
+ const ak=$('allKnown');let akArm=false;
+ ak.onclick=()=>{if(!akArm){akArm=true;ak.textContent='Sicher? Nochmal klicken';return}P.forEach(i=>M[i]=3);changed(P[0]);renderDayBar(S.day);stats();R.list()};
+ const rs=$('rs');rs.onclick=()=>{if(!resetArm){resetArm=true;rs.textContent='Wirklich zurücksetzen? Nochmal klicken';return}P.forEach(i=>delete M[i]);resetArm=false;changed(P[0]);renderDayBar(S.day);stats();R.list()};
+ st.querySelectorAll('.lw').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;S.mode='cards';setUI();R.cards(true)});
+ R.key=null;
+},
+cards(keep){
+ if(!keep)cur=pick();const i=cur,w=W[i];let shown=false;
+ st.innerHTML=`<span class="tag">Lernkarte · Was bedeutet das? Tippen zum Umdrehen</span>
+ <button class="flip" id="fl"><span class="big">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${regTag(w)}</button>
+ <div class="row" id="rate" hidden><button class="btn r" id="no">Nochmal</button><button class="btn g" id="yes">Gewusst</button></div>
+ <div class="row">${sayBtn(i)}${ygBtn(i)}</div>
+ <span class="kbd">Leertaste: umdrehen · 1 = Nochmal · 2 = Gewusst</span>`;
+ const fl=$('fl');
+ const flip=()=>{if(shown)return;shown=true;fl.innerHTML=`<span class="ar">${esc(w[2])}</span><span class="big" style="font-size:24px">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${w[3]?`<span class="forms">${esc(w[3])}</span>`:''}`;$('rate').hidden=false};
+ fl.onclick=flip;
+ const rate=ok=>{if(!shown)return;mark(i,ok);R.cards()};
+ $('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);
+ R.key=k=>{if(k===' '){flip();return 1}if(k==='1')rate(false);if(k==='2')rate(true)};
+},
+mc(dir){
+ cur=pick();const i=cur,w=W[i];
+ const P=pool(),key=dir?2:0;const opts=[i];
+ let guard=0;while(opts.length<4&&guard++<200){const o=P[Math.random()*P.length|0];if(!opts.includes(o)&&W[o][key]!==w[key])opts.push(o)}
+ opts.sort(()=>Math.random()-.5);
+ st.innerHTML=`<span class="tag">${dir?'Was bedeutet das auf Arabisch?':'Welches deutsche Wort passt?'}</span>
+ <p class="big ${dir?'':'ar'}" style="${dir?'':'text-align:start'}">${esc(dir?w[0]:w[2])}</p>${dir&&formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}
+ <div class="opts">${opts.map(o=>`<button class="opt ${dir?'ar':''}" data-o="${o}">${esc(W[o][key])}</button>`).join('')}</div><span class="kbd">Tasten 1–4</span>`;
+ const bs=[...st.querySelectorAll('.opt')];
+ const ch=b=>{if(done)return;const ok=+b.dataset.o===i;bs.forEach(o=>o.disabled=true);b.classList.add(ok?'ok':'no');if(!ok)bs.find(o=>+o.dataset.o===i).classList.add('ok');mark(i,ok);feedback(ok,i)};
+ bs.forEach(b=>b.onclick=()=>ch(b));
+ R.key=k=>{if(k>='1'&&k<='4'&&bs[+k-1])ch(bs[+k-1])};
+},
+mean(){R.mc(true)},
+back(){R.mc(false)},
+write(){
+ cur=pick();const i=cur,w=W[i];
+ const bare=w[0].replace(/\s*\(.*?\)/g,'').trim();
+ const hasArt=/^(der|die|das)\b/.test(bare);
+ st.innerHTML=`<span class="tag">Schreib das deutsche Wort${hasArt?' mit Artikel':''}</span><p class="big ar" style="text-align:start">${esc(w[2])}</p>
+ <form class="inp" id="wf"><input id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${hasArt?'z. B. die Abfahrt':'z. B. abfahren'}" aria-label="Antwort"><button class="btn">Prüfen</button><button class="btn alt" type="button" id="skip">Weiß nicht</button></form>
+ <div class="keys">${['ä','ö','ü','ß'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`;
+ const inp=$('wi');inp.focus();
+ st.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{inp.setRangeText(b.dataset.c,inp.selectionStart,inp.selectionEnd,'end');inp.focus()});
+ const norm=t=>t.toLowerCase().replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü').replace(/ss/g,'ß').replace(/[!.]/g,'').replace(/\s+/g,' ').trim();
+ const variants=bare.split('/').map(x=>x.trim());
+ $('skip').onclick=()=>{if(done)return;inp.disabled=true;mark(i,false);feedback(false,i)};
+ $('wf').onsubmit=e=>{e.preventDefault();if(done||!inp.value.trim())return;
+  const a=norm(inp.value);
+  const ok=variants.some(v=>norm(v)===a||norm(v.replace(/^sich /,''))===a);
+  const noArt=hasArt&&!ok&&variants.some(v=>norm(v).split(' ').slice(1).join(' ')===a);
+  inp.disabled=true;mark(i,ok);
+  feedback(ok,i,noArt?'Fast! Denk an den <b>Artikel</b>.':ok?'':`Deine Antwort: „${esc(inp.value)}“.`);
+ };
+ R.key=null;
+},
+find(){
+ st.innerHTML=`<span class="tag">Alle ${W.length} Wörter durchsuchen (Deutsch oder Arabisch)</span>
+ <input class="srch" id="q" placeholder="Wort suchen …" aria-label="Suche" autocomplete="off">
+ <div id="res"></div>`;
+ const q=$('q'),res=$('res');q.focus();
+ const run=()=>{const t=q.value.trim().toLowerCase();if(t.length<2){res.innerHTML='<p class="note">Mindestens 2 Buchstaben eingeben.</p>';return}
+  const hits=[];for(let i=0;i<W.length&&hits.length<60;i++){const w=W[i];if(w[0].toLowerCase().includes(t)||w[2].includes(t)||w[1].toLowerCase().includes(t))hits.push(i)}
+  res.innerHTML=hits.length?`<table class="stack"><thead><tr><th>Wort</th><th>Arabisch</th><th>Hören</th><th>Tag</th></tr></thead><tbody>${hits.map(i=>`<tr><td class="w">${esc(W[i][0])}${regTag(W[i])}${formsTxt(W[i])?`<small>${esc(formsTxt(W[i]))}</small>`:''}</td><td class="art"><span class="ar">${esc(W[i][2])}</span></td><td class="acts">${sayBtn(i,1)} ${ygBtn(i,1)}</td><td><button class="btn alt" data-go="${dayOf(i)}" style="min-height:40px;padding:6px 12px">Tag ${dayOf(i)+1}</button></td></tr>`).join('')}</tbody></table>`:'<p>Nichts gefunden.</p>';
+  res.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.mode='list';setUI();setDay(+b.dataset.go)});
+ };
+ q.oninput=run;run();R.key=null;
+}};
+
+function go(){done=false;R.key=null;resetArm=false;(R[S.mode]||R.list)();stats()}
+function setUI(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode))}
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveLocal();setUI();go()};
+$('days').onclick=e=>{const b=e.target.closest('.day');if(b)setDay(+b.dataset.d)};
+$('prev').onclick=()=>setDay(S.day-1);$('next').onclick=()=>setDay(S.day+1);
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='Enter'&&done){e.preventDefault();go();return}
+ if(R.key&&R.key(e.key))e.preventDefault();
+});
+
+fetch('words.json').then(r=>r.json()).then(d=>{
+ W=d;DAYS=Math.ceil(W.length/PER);if(S.day>=DAYS)S.day=0;
+ $('sub').innerHTML=`Die Wortliste von Goethe/ÖSD · ${W.length} Wörter · 80 pro Tag = ${DAYS} Tage · mit arabischer Bedeutung · <span class="ar">كلمات مستوى B1</span>`;
+ if(!R[S.mode])S.mode='list';setUI();renderDays();
+ document.querySelector(`.day[data-d="${S.day}"]`)?.scrollIntoView({block:'nearest',inline:'center'});
+ go();
+ if(G.token)sync();
+}).catch(()=>{st.innerHTML='<p>Die Wortliste konnte nicht geladen werden. Bitte die App neu öffnen.</p>'});
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
