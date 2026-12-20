@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YouGlish</title>
+<style>
+body{margin:0;background:#fff;color:#15171c;font:16px/1.5 Lexend,system-ui,sans-serif}
+.msg{margin:16px;padding:10px 14px;border-radius:12px;background:#f4f5f8}
+</style>
+</head>
+<body>
+<div id="w"></div>
+<script>
+// Runs inside a sandboxed frame of the app: no access to the app's storage or login.
+const word=()=>decodeURIComponent(location.hash.slice(1));
+const fail=t=>{document.getElementById('w').innerHTML='<p class="msg"></p>';document.querySelector('.msg').textContent=t};
+let widget=null;
+window.onYouglishAPIReady=function(){
+ try{widget=new YG.Widget('w',{components:92,autoStart:1,captionSize:22,restrictionMode:0});if(word())widget.fetch(word(),'German')}
+ catch(e){fail('YouGlish konnte nicht starten.')}
+};
+addEventListener('hashchange',()=>{if(widget&&word())widget.fetch(word(),'German')});
+addEventListener('message',e=>{if(e.data==='pause'){try{widget&&widget.pause&&widget.pause()}catch(err){}}});
+</script>
+<script src="https://youglish.com/public/emb/widget.js" async onerror="fail('YouGlish ist gerade nicht erreichbar (keine Internetverbindung?).')"></script>
+</body>
+</html>

@@ -47,7 +47,7 @@ h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:70
     <div class="flag" aria-hidden="true"><i style="background:#000"></i><i style="background:#d2001a"></i><i style="background:#ffcf1f"></i></div>
     <h1>Goethe B1 Wortschatz</h1>
    </div>
-   <button class="syncb" id="syncBtn" type="button"><i></i><span id="syncTxt">Sync einrichten</span></button>
+   <button class="syncb" id="syncBtn" type="button"><i></i><span id="syncTxt">Konto</span></button>
   </div>
   <p class="sub" id="sub">Die Wortliste von Goethe/ÖSD · 80 Wörter pro Tag · mit arabischer Bedeutung · <span class="ar">كلمات مستوى B1</span></p>
   <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
@@ -141,6 +141,11 @@ dialog::backdrop{background:#000a}
 .dx{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
 .db{padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 #ygw{min-height:360px}
+#ygf{display:block;width:100%;height:min(520px,62vh);border:0;border-radius:12px;background:#fff}
+.login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+.login[hidden]{display:none}
+.lcard{width:min(420px,100%);display:flex;flex-direction:column;gap:14px}
+.lcard h1{font-size:32px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
 .steps{margin:0;padding-inline-start:20px}.steps li{margin:4px 0}
@@ -149,32 +154,44 @@ dialog::backdrop{background:#000a}
 <dialog id="ygDlg" aria-labelledby="ygTitle">
  <div class="dh"><h2 id="ygTitle">YouGlish</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
  <div class="db">
-  <div id="ygw"></div>
+  <div id="ygw"><iframe id="ygf" title="YouGlish-Videos" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <p class="note" id="ygNote">Powered by <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a> · Videos von YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube-Nutzungsbedingungen</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutz</a></p>
  </div>
 </dialog>
 
 <dialog id="syncDlg" aria-labelledby="syncTitle">
- <div class="dh"><h2 id="syncTitle">Fortschritt synchronisieren</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
+ <div class="dh"><h2 id="syncTitle">Dein Konto</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
  <div class="db">
-  <p style="margin:0">Dein Fortschritt wird in einem <b>privaten GitHub Gist</b> gespeichert. Gib auf Windows und auf Android denselben Token ein, dann haben beide Geräte denselben Stand. <span class="ar" style="display:block">دخّل نفس الـ token فـ Windows وفـ Android باش يتزامن التقدّم ديالك.</span></p>
-  <ol class="steps">
-   <li>Öffne <a href="https://github.com/settings/tokens/new?scopes=gist&description=B1%20Wortschatz" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (Token classic).</li>
-   <li>Nur das Häkchen <b>gist</b> setzen, Ablaufdatum wählen, „Generate token“ klicken.</li>
-   <li>Token kopieren und hier einfügen.</li>
-  </ol>
-  <div class="field"><label for="tok">GitHub-Token (nur „gist“)</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…"></div>
-  <div class="row"><button class="btn" type="button" id="tokSave">Speichern und synchronisieren</button><button class="btn alt" type="button" id="syncNow">Jetzt synchronisieren</button><button class="btn alt" type="button" id="tokDel">Token entfernen</button></div>
-  <p class="msg" id="syncMsg">Noch nicht eingerichtet.</p>
-  <p class="note">Der Token bleibt nur auf diesem Gerät gespeichert und wird nur an api.github.com geschickt. Er darf nur Gists lesen und schreiben.</p>
+  <p style="margin:0">Angemeldet als <b id="accMail"></b>. Dein Fortschritt wird automatisch gespeichert und ist auf allen Geräten gleich, auf denen du dich anmeldest. <span class="ar" style="display:block">التقدّم ديالك كيتسجّل وحدو وكيبان فكاع الأجهزة اللي دخلتي فيهم.</span></p>
+  <div class="row"><button class="btn alt" type="button" id="syncNow">Jetzt synchronisieren</button><button class="btn alt" type="button" id="logout">Abmelden</button></div>
+  <p class="msg" id="syncMsg">Noch nicht synchronisiert.</p>
+  <form id="pwForm" class="field" autocomplete="on">
+   <input type="email" autocomplete="username" id="pwUser" hidden>
+   <label for="pwNew">Neues Passwort (mindestens 8 Zeichen)</label>
+   <input id="pwNew" type="password" autocomplete="new-password" minlength="8" required>
+   <div class="row"><button class="btn" type="submit">Passwort ändern</button></div>
+  </form>
  </div>
 </dialog>
+
+<div class="login" id="login" hidden>
+ <form class="lcard" id="loginForm" autocomplete="on">
+  <div class="flag" aria-hidden="true"><i style="background:#000"></i><i style="background:#d2001a"></i><i style="background:#ffcf1f"></i></div>
+  <h1>Goethe B1 Wortschatz</h1>
+  <p style="margin:0">Bitte melde dich an. <span class="ar" style="display:block">دخّل بالإيميل والمودباس ديالك.</span></p>
+  <div class="field"><label for="lgMail">E-Mail</label><input id="lgMail" type="email" autocomplete="username" required></div>
+  <div class="field"><label for="lgPw">Passwort</label><input id="lgPw" type="password" autocomplete="current-password" required></div>
+  <button class="btn" type="submit" id="lgBtn">Anmelden</button>
+  <p class="msg" id="loginMsg" hidden></p>
+  <p class="note">Noch kein Konto? Frag die Person, die dir die App geschickt hat. <span class="ar">ماعندكش حساب؟ سوّل اللي صيفط ليك التطبيق.</span></p>
+ </form>
+</div>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <script>
 {
-const PER=80, FILE='b1-progress.json';
+const PER=80;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const st=$('stage'),statsEl=$('stats');
@@ -183,7 +200,7 @@ let W=[],DAYS=0;
 let M=ls.get('gb1-m',{});          // word index -> level 0..3
 let DT=ls.get('gb1-dt',{});        // day -> time of last change (ms)
 let S=Object.assign({day:0,mode:'list',hideAr:false},ls.get('gb1-s',{}));
-let G=Object.assign({token:'',gist:''},ls.get('gb1-g',{}));
+let A=ls.get('gb1-auth',null);     // Supabase session: {at,rt,exp,uid,email}
 let score={r:0,t:0},streak=0,cur=null,last=null,done=false,resetArm=false;
 
 const lvl=i=>M[i]||0;
@@ -192,20 +209,26 @@ const dayIdx=d=>{const a=[];for(let i=d*PER;i<Math.min(W.length,(d+1)*PER);i++)a
 function saveLocal(){ls.set('gb1-m',M);ls.set('gb1-dt',DT);ls.set('gb1-s',S)}
 function changed(i){DT[dayOf(i)]=Date.now();saveLocal();schedulePush()}
 
-/* ---------- GitHub Gist sync ---------- */
-let pushT=null,syncing=false;
+/* ---------- Konto + Sync (Supabase) ---------- */
+const SB='https://giahmftnnpvcdqcmmhoa.supabase.co', SBKEY='sb_publishable_Ai-uKyacMwhoEoRgot4XUw_TQjTu5Ih';
+let pushT=null,syncing=false,started=false;
 function setSync(state,txt){const b=$('syncBtn');b.className='syncb '+state;$('syncTxt').textContent=txt}
 function syncMsg(t){$('syncMsg').textContent=t}
-async function gh(path,opt={}){
- const r=await fetch('https://api.github.com'+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+G.token,...(opt.body?{'Content-Type':'application/json'}:{})}});
- if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
- return r.status===204?null:r.json();
+async function sbf(path,opt={},auth=true){
+ const h={apikey:SBKEY,...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})};
+ if(auth&&A)h.Authorization='Bearer '+A.at;
+ const r=await fetch(SB+path,{...opt,headers:h});
+ const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+ if(!r.ok){const e=new Error(j?.msg||j?.error_description||j?.message||('HTTP '+r.status));e.status=r.status;e.code=j?.error_code||j?.code||'';throw e}
+ return j;
 }
-const payload=()=>JSON.stringify({v:1,m:M,dt:DT,saved:new Date().toISOString()});
-async function findGist(){
- for(let page=1;page<=5;page++){const list=await gh(`/gists?per_page=100&page=${page}`);
-  const g=list.find(x=>x.files&&x.files[FILE]);if(g)return g.id;if(list.length<100)break}
- return '';
+function setAuth(j){A={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user?.id||A?.uid,email:j.user?.email||A?.email};ls.set('gb1-auth',A)}
+let refreshing=null;
+async function fresh(){
+ if(Date.now()<A.exp-60000)return;
+ refreshing=refreshing||sbf('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:A.rt})},false)
+  .then(setAuth).catch(e=>{if(e.status===400||e.status===401)e.dead=true;throw e}).finally(()=>{refreshing=null});
+ await refreshing;
 }
 function merge(remote){
  let took=false;
@@ -216,38 +239,74 @@ function merge(remote){
  return took;
 }
 async function sync(){
- if(!G.token||syncing||!W.length)return;
+ if(!A||syncing||!W.length)return;
  syncing=true;setSync('busy','Synchronisiere …');
  try{
-  if(!G.gist){G.gist=await findGist();ls.set('gb1-g',G)}
-  if(!G.gist){
-   const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Goethe B1 Wortschatz – Fortschritt',public:false,files:{[FILE]:{content:payload()}}})});
-   G.gist=g.id;ls.set('gb1-g',G);
-  }else{
-   const g=await gh('/gists/'+G.gist);
-   let remote=null;const f=g.files?.[FILE];
-   if(f){let txt=f.content;if(f.truncated&&f.raw_url)txt=await (await fetch(f.raw_url)).text();try{remote=JSON.parse(txt)}catch(e){}}
-   const took=merge(remote);saveLocal();
-   if(took){renderDays();stats();if(S.mode==='list')R.list()}
-   const needPush=JSON.stringify(remote?.dt||{})!==JSON.stringify(DT)||JSON.stringify(remote?.m||{})!==JSON.stringify(M);
-   if(needPush)await gh('/gists/'+G.gist,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:payload()}}})});
-  }
+  await fresh();
+  const rows=await sbf('/rest/v1/progress?select=data&user_id=eq.'+encodeURIComponent(A.uid));
+  const remote=rows?.[0]?.data||null;
+  const took=merge(remote);saveLocal();
+  if(took){renderDays();stats();if(S.mode==='list')R.list()}
+  const needPush=!remote||JSON.stringify(remote.dt||{})!==JSON.stringify(DT)||JSON.stringify(remote.m||{})!==JSON.stringify(M);
+  if(needPush)await sbf('/rest/v1/progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+   body:JSON.stringify({user_id:A.uid,data:{v:2,m:M,dt:DT},updated_at:new Date().toISOString()})});
   const t=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  setSync('on','Synchronisiert '+t);syncMsg('Alles synchronisiert um '+t+'. Gist: '+G.gist);
+  setSync('on','Gespeichert '+t);syncMsg('Alles gespeichert um '+t+'.');
  }catch(e){
-  const m=e.status===401?'Token ungültig oder abgelaufen.':e.status===403||e.status===404?'Kein Zugriff: Hat der Token das Häkchen „gist“?':navigator.onLine?'Synchronisieren hat nicht geklappt.':'Offline – wird später synchronisiert.';
-  if(e.status===404){G.gist='';ls.set('gb1-g',G)}
-  setSync('err','Sync-Fehler');syncMsg(m);
+  if(e.dead){syncing=false;signOut('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.',true);return}
+  const m=navigator.onLine?'Speichern hat nicht geklappt. Es wird später nochmal versucht.':'Offline – wird gespeichert, sobald du wieder online bist.';
+  setSync('err',navigator.onLine?'Sync-Fehler':'Offline');syncMsg(m);
  }
  syncing=false;
 }
-function schedulePush(){if(!G.token)return;clearTimeout(pushT);pushT=setTimeout(sync,4000)}
-$('syncBtn').onclick=()=>{$('tok').value=G.token?'••••••••':'';$('syncDlg').showModal()};
-$('tokSave').onclick=()=>{const v=$('tok').value.trim();if(!v||v.startsWith('••')){syncMsg('Bitte einen Token einfügen.');return}G.token=v;G.gist='';ls.set('gb1-g',G);$('tok').value='••••••••';sync()};
-$('syncNow').onclick=()=>{if(!G.token){syncMsg('Zuerst einen Token speichern.');return}sync()};
-$('tokDel').onclick=()=>{G={token:'',gist:''};ls.set('gb1-g',G);$('tok').value='';setSync('','Sync einrichten');syncMsg('Token entfernt. Der Fortschritt bleibt auf diesem Gerät.')};
-document.addEventListener('visibilitychange',()=>{if(G.token){if(document.visibilityState==='hidden'&&pushT){clearTimeout(pushT);pushT=null;sync()}else if(document.visibilityState==='visible')sync()}});
-addEventListener('online',()=>{if(G.token)sync()});
+function schedulePush(){if(!A)return;clearTimeout(pushT);pushT=setTimeout(sync,4000)}
+
+const appParts=()=>[...document.body.children].filter(el=>el.id!=='login'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE');
+function showLogin(msg){
+ appParts().forEach(el=>el.inert=true);
+ $('login').hidden=false;
+ const lm=$('loginMsg');lm.hidden=!msg;lm.textContent=msg||'';
+ setTimeout(()=>$('lgMail').focus(),0);
+}
+function hideLogin(){$('login').hidden=true;appParts().forEach(el=>el.inert=false)}
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();
+ const email=$('lgMail').value.trim(),password=$('lgPw').value,btn=$('lgBtn'),lm=$('loginMsg');
+ btn.disabled=true;lm.hidden=false;lm.textContent='Anmelden …';
+ try{
+  const j=await sbf('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
+  if(ls.get('gb1-uid',null)!==j.user.id){M={};DT={};saveLocal()}   // other person on this device: start clean
+  setAuth(j);ls.set('gb1-uid',j.user.id);
+  $('lgPw').value='';hideLogin();
+  if(W.length){renderDays();stats();go()}
+  start();
+ }catch(err){
+  const bad=err.status===400||err.code==='invalid_credentials';
+  lm.textContent=bad?'E-Mail oder Passwort ist falsch.':navigator.onLine?'Anmelden hat nicht geklappt: '+err.message:'Keine Internetverbindung. Für die erste Anmeldung brauchst du Internet.';
+  if(bad){const s=document.createElement('span');s.className='ar';s.style.display='block';s.textContent='الإيميل ولا المودباس غالط.';lm.append(s)}
+ }
+ btn.disabled=false;
+};
+async function signOut(msg,expired){
+ clearTimeout(pushT);pushT=null;
+ if(!expired&&A){try{await sbf('/auth/v1/logout?scope=local',{method:'POST'})}catch(e){}}
+ A=null;localStorage.removeItem('gb1-auth');
+ if(!expired){M={};DT={};saveLocal();localStorage.removeItem('gb1-uid');if(W.length){renderDays();stats();go()}}
+ setSync('','Konto');$('syncDlg').open&&$('syncDlg').close();
+ showLogin(msg);
+}
+$('syncBtn').onclick=()=>{$('accMail').textContent=A?.email||'';$('pwUser').value=A?.email||'';$('syncDlg').showModal()};
+$('syncNow').onclick=()=>sync();
+$('logout').onclick=async()=>{if(navigator.onLine&&A){clearTimeout(pushT);await sync()}signOut('Du bist abgemeldet.')};
+$('pwForm').onsubmit=async e=>{
+ e.preventDefault();const v=$('pwNew').value;
+ if(v.length<8){syncMsg('Das Passwort braucht mindestens 8 Zeichen.');return}
+ try{await fresh();await sbf('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:v})});$('pwNew').value='';syncMsg('Passwort geändert. / المودباس تبدّل.')}
+ catch(err){syncMsg(err.code==='same_password'?'Das ist schon dein Passwort.':err.code==='weak_password'?'Das Passwort ist zu schwach.':'Passwort ändern hat nicht geklappt: '+err.message)}
+};
+function start(){if(started){sync();return}started=true;sync()}
+document.addEventListener('visibilitychange',()=>{if(A){if(document.visibilityState==='hidden'&&pushT){clearTimeout(pushT);pushT=null;sync()}else if(document.visibilityState==='visible')sync()}});
+addEventListener('online',()=>{if(A)sync()});
 document.querySelectorAll('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
@@ -259,19 +318,13 @@ function pickVoice(){try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>x
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function speak(raw){try{const u=new SpeechSynthesisUtterance(clean(raw));u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
-let ygWidget=null,ygLoading=false,ygPending=null;
-window.onYouglishAPIReady=function(){
- try{ygWidget=new YG.Widget('ygw',{components:92,autoStart:1,captionSize:22,restrictionMode:0});if(ygPending){ygWidget.fetch(ygPending,'German');ygPending=null}}
- catch(e){$('ygw').innerHTML='<p class="msg">YouGlish konnte nicht starten.</p>'}
-};
+// YouGlish runs in a frame on another origin (GitHub Pages), so its script can never read the login of this page.
+const YG_URL='https://elachaachihichame.github.io/b1-wortschatz/yg.html';
 function openYG(i){
  const q=ytWord(W[i]);$('ygTitle').textContent='YouGlish: '+q;$('ygDlg').showModal();
- if(ygWidget){ygWidget.fetch(q,'German');return}
- ygPending=q;
- if(!ygLoading){ygLoading=true;const s=document.createElement('script');s.src='https://youglish.com/public/emb/widget.js';s.async=true;
-  s.onerror=()=>{ygLoading=false;$('ygw').innerHTML='<p class="msg">YouGlish ist gerade nicht erreichbar (keine Internetverbindung?).</p>'};document.body.appendChild(s)}
+ $('ygf').src=YG_URL+'#'+encodeURIComponent(q);
 }
-$('ygDlg').addEventListener('close',()=>{try{ygWidget&&ygWidget.pause&&ygWidget.pause()}catch(e){}});
+$('ygDlg').addEventListener('close',()=>{try{$('ygf').contentWindow.postMessage('pause','*')}catch(e){}});
 
 /* ---------- learning ---------- */
 const formsTxt=w=>w[1]?(/^[-¨]/.test(w[1])?'Plural: '+(w[1]==='-'?'– (wie Singular)':w[1]):w[1]):'';
@@ -394,7 +447,7 @@ $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.
 $('days').onclick=e=>{const b=e.target.closest('.day');if(b)setDay(+b.dataset.d)};
 $('prev').onclick=()=>setDay(S.day-1);$('next').onclick=()=>setDay(S.day+1);
 document.addEventListener('keydown',e=>{
- if(document.querySelector('dialog[open]'))return;
+ if(document.querySelector('dialog[open]')||!$('login').hidden)return;
  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
  if(e.key==='Enter'&&done){e.preventDefault();go();return}
  if(R.key&&R.key(e.key))e.preventDefault();
@@ -406,9 +459,10 @@ fetch('words.json').then(r=>r.json()).then(d=>{
  if(!R[S.mode])S.mode='list';setUI();renderDays();
  document.querySelector(`.day[data-d="${S.day}"]`)?.scrollIntoView({block:'nearest',inline:'center'});
  go();
- if(G.token)sync();
+ if(A)start();
 }).catch(()=>{st.innerHTML='<p>Die Wortliste konnte nicht geladen werden. Bitte die App neu öffnen.</p>'});
 
+if(!A)showLogin();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
