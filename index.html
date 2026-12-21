@@ -62,6 +62,7 @@ nav.tools{border-bottom:1px solid var(--line);padding:12px 0}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-radius:12px;padding:4px}
 .seg button{border:0;background:none;border-radius:9px;padding:9px 14px;min-height:44px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (min-width:1021px){.seg{gap:2px}.seg button{padding:9px 10px;font-size:14.5px}#modes button{gap:6px}}
 .navd{display:flex;gap:6px;margin-inline-start:auto}
 .navd button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
 </style>
@@ -72,7 +73,8 @@ nav.tools{border-bottom:1px solid var(--line);padding:12px 0}
    <button data-m="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg><span class="l">Lernkarten</span><span class="s">Karten</span></button>
    <button data-m="mean"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><span class="l">Quiz DE → AR</span><span class="s">DE→AR</span></button>
    <button data-m="back"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><span class="l">Quiz AR → DE</span><span class="s">AR→DE</span></button>
-   <button data-m="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="l">Schreiben</span><span class="s">Schreiben</span></button>
+   <button data-m="syn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="l">Synonyme</span><span class="s">Synonym</span></button>
+  <button data-m="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="l">Schreiben</span><span class="s">Schreiben</span></button>
    <button data-m="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="l">Suchen</span><span class="s">Suche</span></button>
    <button data-m="duel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg><span class="l">Duell</span><span class="s">Duell</span></button>
   </div>
@@ -104,6 +106,11 @@ main{padding:20px 0 56px}
 .btn.g{background:var(--ok);color:#fff}.btn.r{background:var(--bad);color:#fff}
 .flip{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:26px 20px;min-height:220px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
 .flip .ar{font-size:34px;font-weight:700}
+.ex{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);width:100%;max-width:560px;font-weight:400}
+.exde{font-size:17px;line-height:1.45}
+.exde b{background:color-mix(in srgb,var(--gold) 38%,transparent);border-radius:4px;padding:0 2px}
+.flip .ex .exar{font-size:19px;font-weight:400;line-height:1.6}
+.exar.muted{font-size:14px!important;color:var(--mute)}
 .inp{display:flex;flex-wrap:wrap;gap:10px}
 .inp input{flex:1 1 260px;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
 .keys{display:flex;gap:6px}
@@ -177,7 +184,7 @@ button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:trans
  nav.tools{position:fixed;inset:auto 0 0 0;z-index:30;padding:0;border:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom)}
  nav.tools .wrap{padding:0}
  .bar{display:block}
- .seg{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:none;border-radius:0;padding:4px 2px}
+ .seg{display:grid;grid-template-columns:repeat(8,1fr);gap:0;background:none;border-radius:0;padding:4px 2px}
  .seg button{flex-direction:column;gap:3px;padding:6px 0 4px;min-height:56px;font-size:10.5px;line-height:1.1;border-radius:10px;color:var(--mute)}
  .seg button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700}
  #modes button[aria-pressed=true] svg{color:#15171c;background:var(--gold);border-radius:999px;padding:3px 10px;width:44px;height:28px;box-sizing:border-box}
@@ -229,7 +236,7 @@ button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:trans
  .login{padding:max(16px,env(safe-area-inset-top)) 16px 16px}
 }
 @media (max-width:360px){
- .seg button{font-size:10px}
+ .seg button{font-size:9.5px}
  #modes button[aria-pressed=true] svg{width:40px;padding:3px 8px}
 }
 /* ---------- Duell ---------- */
@@ -314,7 +321,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px}
  <div class="wrap">
   <div class="stats" id="stats"></div>
   <section class="stage" id="stage" aria-live="polite"><p>Wortliste wird geladen …</p></section>
-  <p class="note" style="margin-top:14px">Quelle der Wörter: Goethe-Zertifikat B1, Wortliste (Goethe-Institut/ÖSD). Arabische Bedeutungen kurz und ohne Gewähr; Regionalwörter (A = Österreich, CH = Schweiz) sind markiert. 🔊 liest das Wort auf Deutsch vor, ▶ zeigt es in echten deutschen Videos (YouGlish).</p>
+  <p class="note" style="margin-top:14px">Quelle der Wörter: Goethe-Zertifikat B1, Wortliste (Goethe-Institut/ÖSD). Synonyme: <a href="https://www.openthesaurus.de" target="_blank" rel="noopener">OpenThesaurus</a> (LGPL), ausgewählt und geprüft. Beispielsätze: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR); arabische Übersetzung von Tatoeba oder maschinell (MyMemory). Arabische Bedeutungen kurz und ohne Gewähr; Regionalwörter (A = Österreich, CH = Schweiz) sind markiert. 🔊 liest das Wort auf Deutsch vor, ▶ zeigt es in echten deutschen Videos (YouGlish).</p>
  </div>
 </main>
 
@@ -562,12 +569,15 @@ addEventListener('message',async e=>{
 const formsTxt=w=>w[1]?(/^[-¨]/.test(w[1])?'Plural: '+(w[1]==='-'?'– (wie Singular)':w[1]):w[1]):'';
 const regTag=w=>w[4]?`<span class="reg">${esc(w[4])}</span>`:'';
 const pool=()=>dayIdx(S.day);
-function pick(){
- const P=pool().filter(i=>i!==last);let tot=0;const wt=P.map(i=>{const k=4-Math.min(3,lvl(i));tot+=k*k;return k*k});
+/* A word counts as learned only after a right answer in the synonym quiz (if the word has a synonym). */
+const hasSyn=i=>!!(W[i][5]&&W[i][5].length);
+let needSyn=false;
+function pick(from){
+ const P=(from||pool()).filter(i=>i!==last);if(!P.length)return last=(from||pool())[0];let tot=0;const wt=P.map(i=>{const k=4-Math.min(3,lvl(i));tot+=k*k;return k*k});
  let r=Math.random()*tot;for(let j=0;j<P.length;j++){r-=wt[j];if(r<=0)return last=P[j]}
  return last=P[P.length-1];
 }
-function mark(i,ok){const was=lvl(i);M[i]=Math.max(0,Math.min(3,was+(ok?1:-1)));logDay(ok,was<3&&M[i]===3?1:0);if(!ok)X[i]=(X[i]||0)+1;if(!M[i])delete M[i];score.t++;if(ok){score.r++;streak++}else streak=0;changed(i);stats();renderDayBar(S.day)}
+function mark(i,ok){const was=lvl(i);let nv=Math.max(0,Math.min(3,was+(ok?1:-1)));needSyn=false;if(ok&&nv===3&&was<3&&S.mode!=='syn'&&hasSyn(i)){nv=2;needSyn=true}M[i]=nv;logDay(ok,was<3&&M[i]===3?1:0);if(!ok)X[i]=(X[i]||0)+1;if(!M[i])delete M[i];score.t++;if(ok){score.r++;streak++}else streak=0;changed(i);stats();renderDayBar(S.day)}
 const learned=d=>dayIdx(d).filter(i=>lvl(i)>=3).length;
 function stats(){
  const P=pool(),m=P.filter(i=>lvl(i)>=3).length,all=W.filter((w,i)=>lvl(i)>=3).length;
@@ -582,9 +592,20 @@ function setDay(d){S.day=Math.max(0,Math.min(DAYS-1,d));last=null;saveLocal();do
 const sayBtn=(i,small)=>`<button class="${small?'say':'btn alt'}" type="button" data-say="${i}" aria-label="Aussprache anhören">${small?'🔊':'🔊 Hören'}</button>`;
 const ygBtn=(i,small)=>`<button class="${small?'yg':'btn alt'}" type="button" data-yg="${i}" aria-label="In YouGlish-Videos anhören">${small?'▶':'▶ YouGlish'}</button>`;
 const full=i=>{const w=W[i];return `<p><b>${esc(w[0])}</b>${regTag(w)} · <span class="ar">${esc(w[2])}</span></p>${formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}${w[3]?`<p class="forms">${esc(w[3])}</p>`:''}`};
+/* Example sentence (Tatoeba, CC-BY) with Arabic: from Tatoeba when it has one, else machine-translated and cached */
+function exHL(i,de){
+ const w=W[i],toks=new Set();
+ (w[0]+' '+(w[1]||'')).replace(/\(.*?\)/g,' ').split(/[^A-Za-zÄÖÜäöüß]+/).forEach(t=>{if(t.length>=3&&!/^(der|die|das|sich|ist|hat|sind|haben|Plural)$/i.test(t))toks.add(t.toLowerCase())});
+ return esc(de).replace(/[A-Za-zÄÖÜäöüß]+/g,m=>toks.has(m.toLowerCase())?`<b>${m}</b>`:m);
+}
+function exampleHTML(i){const w=W[i];if(!w[6])return '';return `<span class="ex"><span class="exde" lang="de">${exHL(i,w[6])}</span><span class="exar ar" lang="ar" dir="rtl" data-exi="${i}">${w[7]?esc(w[7]):'…'}</span></span>`}
+function fillExample(root,i){
+ const el=root.querySelector(`[data-exi="${i}"]`),w=W[i];if(!el||w[7])return;
+ translateDe(w[6]).then(ar=>{if(el.isConnected)el.textContent=ar}).catch(e=>{if(el.isConnected){el.textContent=e.quota?'Übersetzung: Tageslimit erreicht.':'Übersetzung gerade nicht möglich.';el.classList.add('muted')}});
+}
 function feedback(ok,i,extra=''){
  done=true;
- st.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'':'no'}"><p><b>${ok?'Richtig!':'Leider falsch.'}</b> ${extra}</p>${full(i)}</div><div class="row"><button class="btn" id="nx">Weiter →</button>${sayBtn(i)}${ygBtn(i)}</div>`);
+ st.insertAdjacentHTML('beforeend',`<div class="fb ${ok?'':'no'}"><p><b>${ok?'Richtig!':'Leider falsch.'}</b> ${extra}</p>${full(i)}${needSyn?'<p class="note">Fast gelernt: Beantworte das Wort noch im <b>Synonym-Quiz</b>, dann zählt es als gelernt.</p>':''}</div><div class="row"><button class="btn" id="nx">Weiter →</button>${sayBtn(i)}${ygBtn(i)}</div>`);
  const b=$('nx');b.onclick=go;b.focus();
 }
 document.addEventListener('click',e=>{
@@ -618,7 +639,7 @@ cards(keep){
  <div class="row">${sayBtn(i)}${ygBtn(i)}</div>
  <span class="kbd">Leertaste: umdrehen · 1 = Nochmal · 2 = Gewusst</span>`;
  const fl=$('fl');
- const flip=()=>{if(shown)return;shown=true;fl.innerHTML=`<span class="ar">${esc(w[2])}</span><span class="big" style="font-size:24px">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${w[3]?`<span class="forms">${esc(w[3])}</span>`:''}`;$('rate').hidden=false};
+ const flip=()=>{if(shown)return;shown=true;fl.innerHTML=`<span class="ar">${esc(w[2])}</span><span class="big" style="font-size:24px">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${w[3]?`<span class="forms">${esc(w[3])}</span>`:''}${hasSyn(i)?`<span class="forms">Synonym: ${esc(w[5][0])}</span>`:''}${exampleHTML(i)}`;fillExample(fl,i);$('rate').hidden=false};
  fl.onclick=flip;
  const rate=ok=>{if(!shown)return;mark(i,ok);R.cards()};
  $('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);
@@ -638,6 +659,24 @@ mc(dir){
  R.key=k=>{if(k>='1'&&k<='4'&&bs[+k-1])ch(bs[+k-1])};
 },
 mean(){R.mc(true)},
+syn(){
+ const P=pool().filter(hasSyn);
+ if(!P.length){st.innerHTML='<p class="note">Für diesen Tag gibt es keine Wörter mit Synonym.</p>';R.key=null;return}
+ cur=pick(P);const i=cur,w=W[i],ans=w[5][0],noun=isNoun(w);
+ const bad=new Set([ans.toLowerCase(),w[0].toLowerCase()]);
+ const src=W.map((x,j)=>j).filter(j=>j!==i&&hasSyn(j)&&isNoun(W[j])===noun);
+ const opts=[ans];let g=0;
+ while(opts.length<4&&g++<400){const o=W[src[Math.random()*src.length|0]][5][0];if(!bad.has(o.toLowerCase())&&!opts.includes(o))opts.push(o)}
+ opts.sort(()=>Math.random()-.5);
+ const left=P.filter(j=>lvl(j)<3).length;
+ st.innerHTML=`<span class="tag">Synonym-Quiz · Welches Wort bedeutet (fast) dasselbe? · ${left?`${left} Wörter heute noch nicht gelernt`:'Alle Wörter mit Synonym gelernt'}</span>
+ <p class="big">${esc(w[0])}</p>${formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}
+ <div class="opts">${opts.map(o=>`<button class="opt" data-s="${esc(o)}">${esc(o)}</button>`).join('')}</div><span class="kbd">Tasten 1–4</span>`;
+ const bs=[...st.querySelectorAll('.opt')];
+ const ch=b=>{if(done)return;const ok=b.dataset.s===ans;bs.forEach(o=>o.disabled=true);b.classList.add(ok?'ok':'no');if(!ok)bs.find(o=>o.dataset.s===ans).classList.add('ok');mark(i,ok);feedback(ok,i,`Synonym von <b>${esc(w[0])}</b>: <b>${esc(ans)}</b>${ok&&lvl(i)>=3?' · Wort gelernt ✓':''}`)};
+ bs.forEach(b=>b.onclick=()=>ch(b));
+ R.key=k=>{if(k>='1'&&k<='4'&&bs[+k-1])ch(bs[+k-1])};
+},
 back(){R.mc(false)},
 write(){
  cur=pick();const i=cur,w=W[i];
@@ -947,7 +986,7 @@ R.prog=function(){
   <div class="stack100" role="img" aria-label="${seg.map(([k,n])=>`${n}: ${lv[k]}`).join(', ')}">
    ${seg.filter(([k])=>lv[k]).map(([k,n,c])=>`<i class="${c}" style="flex:${lv[k]}" data-tip="${n}: ${lv[k]} Wörter (${pct(lv[k],W.length)} %)" tabindex="0"></i>`).join('')}</div>
   <div class="legend">${seg.map(([k,n,c])=>`<span><i class="${c}"></i>${n} <b>${lv[k]}</b></span>`).join('')}</div>
-  <p class="note">Ein Wort ist „gelernt“, wenn du es dreimal hintereinander gewusst hast.</p>
+  <p class="note">Ein Wort ist „gelernt“, wenn du es dreimal hintereinander gewusst hast. Hat es ein Synonym, muss die dritte richtige Antwort im Synonym-Quiz sein.</p>
  </section>
 
  <section class="panel"><h3>Letzte 14 Tage</h3>

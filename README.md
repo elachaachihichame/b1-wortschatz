@@ -15,6 +15,12 @@ App: https://goethe-b1-wortschatz.vercel.app/
 - `duels`, `duel_answers`, Funktion `join_duel`: Online-Duell für zwei Personen (Beitritt per 5-stelligem Code).
 - `caption_tr`: gemeinsamer Zwischenspeicher für die arabische Übersetzung der YouGlish-Untertitel. Übersetzt wird mit MyMemory (kostenlos, Tageslimit pro Gerät), jeder Satz nur einmal.
 
+## Wortdaten (`words.json`)
+Jeder Eintrag: `[Wort, Formen, Arabisch, Hinweis, Region, [Synonym], Beispielsatz, Beispiel auf Arabisch]`.
+- Synonyme aus OpenThesaurus (LGPL), von Hand geprüft; 2144 Wörter haben eines.
+- Beispielsätze aus Tatoeba (CC BY 2.0 FR); fehlt die arabische Übersetzung, übersetzt die App sie beim ersten Anzeigen und speichert sie in `caption_tr`.
+- Ein Wort gilt als „gelernt“ nach drei richtigen Antworten; hat es ein Synonym, muss die dritte im Synonym-Quiz sein.
+
 ## Neue Person hinzufügen
 Supabase → Authentication → Users → „Add user“ → „Create new user“ → E-Mail und ein Start-Passwort eingeben, „Auto Confirm User“ anhaken. Die Person kann das Passwort danach in der App unter „Konto“ ändern.
 

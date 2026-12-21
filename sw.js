@@ -1,5 +1,5 @@
 // Offline cache for the app's own files. YouGlish and Supabase are always fetched from the network.
-const CACHE = 'b1-v5';
+const CACHE = 'b1-v7';
 const FILES = ['./', './index.html', './words.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
