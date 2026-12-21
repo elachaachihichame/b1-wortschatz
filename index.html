@@ -73,6 +73,7 @@ nav.tools{border-bottom:1px solid var(--line);padding:12px 0}
    <button data-m="back"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><span class="l">Quiz AR → DE</span><span class="s">AR→DE</span></button>
    <button data-m="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span class="l">Schreiben</span><span class="s">Schreiben</span></button>
    <button data-m="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="l">Suchen</span><span class="s">Suche</span></button>
+   <button data-m="duel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg><span class="l">Duell</span><span class="s">Duell</span></button>
   </div>
   <div class="navd"><button id="prev" aria-label="Vorheriger Tag">‹</button><button id="next" aria-label="Nächster Tag">›</button></div>
  </div>
@@ -175,10 +176,10 @@ button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:trans
  nav.tools{position:fixed;inset:auto 0 0 0;z-index:30;padding:0;border:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom)}
  nav.tools .wrap{padding:0}
  .bar{display:block}
- .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:none;border-radius:0;padding:4px 2px}
- .seg button{flex-direction:column;gap:3px;padding:6px 0 4px;min-height:56px;font-size:11px;line-height:1.1;border-radius:10px;color:var(--mute)}
+ .seg{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:none;border-radius:0;padding:4px 2px}
+ .seg button{flex-direction:column;gap:3px;padding:6px 0 4px;min-height:56px;font-size:10.5px;line-height:1.1;border-radius:10px;color:var(--mute)}
  .seg button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700}
- #modes button[aria-pressed=true] svg{color:#15171c;background:var(--gold);border-radius:999px;padding:3px 12px;width:48px;height:28px;box-sizing:border-box}
+ #modes button[aria-pressed=true] svg{color:#15171c;background:var(--gold);border-radius:999px;padding:3px 10px;width:44px;height:28px;box-sizing:border-box}
  #modes svg{width:22px;height:22px}
  #modes .l{display:none}#modes .s{display:block}
  .navd{display:none}
@@ -229,6 +230,45 @@ button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:trans
 @media (max-width:360px){
  .seg button{font-size:10px}
  #modes button[aria-pressed=true] svg{width:40px;padding:3px 8px}
+}
+/* ---------- Duell ---------- */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.dbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.dbox h3{margin:0;font-size:18px}
+.field>span{font-size:14px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.chips button,.pills button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;font-weight:500}
+.chips button[aria-pressed=true],.pills button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#15171c}
+.pills{display:flex;gap:6px}.pills button{flex:1}
+.lnk{border:0;background:none;color:var(--ink);text-decoration:underline;padding:6px 2px;min-height:36px;font-size:14px}
+.dcode{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg);border-radius:16px;padding:16px}
+.dcode span{font-size:13px;color:var(--mute)}.dcode b{font-size:clamp(36px,10vw,56px);letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.vs>div{background:var(--bg);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;min-width:0}
+.vs small{color:var(--mute);font-size:12px}.vs b{font-size:18px;overflow-wrap:anywhere}.vs>span{color:var(--mute)}
+.vs.score b{font-size:40px;line-height:1.1}.vs.score>div span{font-size:13px;color:var(--mute)}
+.wait{color:var(--mute);font-weight:400}
+.dcount{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:260px;text-align:center}
+.dcount b{font-size:clamp(56px,16vw,96px);line-height:1}.dcount small,.dcount span{color:var(--mute)}
+.dhead{display:flex;justify-content:space-between;gap:10px}
+.dopp{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;background:var(--bg);border-radius:12px;padding:8px 12px}
+.dopp>span:first-child{max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
+.dbar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}.dbar i{display:block;height:100%;background:var(--bad);transition:width .4s}
+.tbar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:tdown linear forwards}
+@keyframes tdown{from{transform:scaleX(1)}to{transform:scaleX(0);background:var(--bad)}}
+.opt .kn{display:none;font:500 12px Lexend,sans-serif;color:var(--mute);margin-inline-end:8px;vertical-align:3px}
+@media (hover:hover){.opt .kn{display:inline}}
+.dres{border-radius:16px;padding:16px;text-align:center;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.dres b{font-size:24px}.dres.win{background:color-mix(in srgb,var(--gold) 30%,var(--bg))}.dres.lose{background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.okm{color:var(--ok);font-weight:700}.nom{color:var(--bad);font-weight:700}
+td.mk{text-align:center;width:4em}
+@media (prefers-reduced-motion:reduce){.tbar i{animation:tdown linear forwards!important}}
+@media (max-width:720px){
+ .drev tr{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"w mk1 mk2" "ar mk1 mk2"!important}
+ .drev .w{grid-area:w}.drev .art{grid-area:ar;text-align:start!important;max-width:none}
+ .drev td.mk{grid-area:mk1;width:auto}.drev td.mk:last-child{grid-area:mk2}
+ .dopp>span:first-child{max-width:30vw}
 }
 </style>
 <main>
@@ -307,6 +347,8 @@ let M=ls.get('gb1-m',{});          // word index -> level 0..3
 let DT=ls.get('gb1-dt',{});        // day -> time of last change (ms)
 let S=Object.assign({day:0,mode:'list',hideAr:false},ls.get('gb1-s',{}));
 let A=ls.get('gb1-auth',null);     // Supabase session: {at,rt,exp,uid,email}
+{const c=new URLSearchParams(location.search).get('duell');if(c){try{sessionStorage.setItem('gb1-join',c.trim().toUpperCase().slice(0,5))}catch(e){}history.replaceState(null,'',location.pathname)}}
+function takeJoin(){let c=null;try{c=sessionStorage.getItem('gb1-join');sessionStorage.removeItem('gb1-join')}catch(e){}if(c&&A&&W.length)duelFromLink(c);else if(c)try{sessionStorage.setItem('gb1-join',c)}catch(e){}}
 let score={r:0,t:0},streak=0,cur=null,last=null,done=false,resetArm=false;
 
 const lvl=i=>M[i]||0;
@@ -410,7 +452,7 @@ $('pwForm').onsubmit=async e=>{
  try{await fresh();await sbf('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:v})});$('pwNew').value='';syncMsg('Passwort geändert. / المودباس تبدّل.')}
  catch(err){syncMsg(err.code==='same_password'?'Das ist schon dein Passwort.':err.code==='weak_password'?'Das Passwort ist zu schwach.':'Passwort ändern hat nicht geklappt: '+err.message)}
 };
-function start(){if(started){sync();return}started=true;sync()}
+function start(){takeJoin();if(started){sync();return}started=true;sync()}
 document.addEventListener('visibilitychange',()=>{if(A){if(document.visibilityState==='hidden'&&pushT){clearTimeout(pushT);pushT=null;sync()}else if(document.visibilityState==='visible')sync()}});
 addEventListener('online',()=>{if(A)sync()});
 document.querySelectorAll('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -547,7 +589,221 @@ find(){
  q.oninput=run;run();R.key=null;
 }};
 
-function go(){done=false;R.key=null;resetArm=false;(R[S.mode]||R.list)();stats()}
+/* ---------- Duell: two players online, same questions, most right answers wins ---------- */
+const DU={id:null,d:null,ans:[],local:new Map(),qs:null,phase:'',poll:null,timer:null,busy:false,runSeen:0,cd:false,pending:[],cfg:null};
+const me=()=>A?.uid;
+const nick=()=>(S.nick||(A?.email||'').split('@')[0]||'Ich').slice(0,30);
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const isNoun=w=>/^(der|die|das)\s/.test(w[0]);
+const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function duelQs(d){
+ const r=rng(d.seed),P=[];[...new Set(d.days)].forEach(x=>{if(x>=0&&x<DAYS)P.push(...dayIdx(x))});
+ return shuffle([...P],r).slice(0,d.n).map(i=>{
+  const dir=r()<.5,key=dir?2:0;                       // dir: German word shown, pick the Arabic meaning
+  const like=P.filter(o=>o!==i&&isNoun(W[o])===isNoun(W[i])&&W[o][key]!==W[i][key]);
+  const src=like.length>=3?like:P.filter(o=>o!==i&&W[o][key]!==W[i][key]);
+  const opts=[i];let g=0;
+  while(opts.length<4&&g++<500){const o=src[r()*src.length|0];if(o!=null&&!opts.some(x=>W[x][key]===W[o][key]))opts.push(o)}
+  return {i,dir,opts:shuffle(opts,r)};
+ });
+}
+function myAns(){const m=new Map(DU.local);DU.ans.forEach(a=>{if(a.user_id===me())m.set(a.q,a)});return m}
+function oppAns(){const m=new Map();DU.ans.forEach(a=>{if(a.user_id!==me())m.set(a.q,a)});return m}
+const sumOf=m=>{let r=0,ms=0;m.forEach(a=>{if(a.correct)r++;ms+=a.ms});return{r,ms,n:m.size}};
+const isHost=()=>DU.d&&DU.d.host===me();
+const oppName=()=>DU.d?(isHost()?DU.d.guest_name:DU.d.host_name)||'Gegner':'Gegner';
+
+function duelStop(){clearInterval(DU.poll);DU.poll=null;clearTimeout(DU.timer);DU.timer=null}
+function duelOpen(id){
+ duelStop();Object.assign(DU,{id,d:null,ans:[],local:new Map(),qs:null,phase:'',runSeen:0,cd:false,pending:[]});
+ S.duel=id;saveLocal();duelTick();DU.poll=setInterval(duelTick,1200);
+}
+function duelExit(msg){duelStop();DU.id=null;DU.d=null;DU.phase='';S.duel=null;saveLocal();if(S.mode==='duel')duelHome(msg)}
+async function duelTick(){
+ if(DU.busy||!DU.id||!A)return;DU.busy=true;
+ try{
+  await fresh();
+  for(const p of [...DU.pending]){try{await sbf('/rest/v1/duel_answers',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(p)})}catch(e){if(e.status!==409&&!(e.status>=400&&e.status<500&&e.status!==401))throw e}DU.pending.shift()}
+  const rows=await sbf('/rest/v1/duels?select=*&id=eq.'+DU.id);
+  if(!rows.length){DU.busy=false;duelExit('Dieses Duell gibt es nicht mehr.');return}
+  DU.d=rows[0];
+  DU.ans=await sbf('/rest/v1/duel_answers?select=user_id,q,correct,ms&duel_id=eq.'+DU.id);
+  if(!DU.qs&&W.length)DU.qs=duelQs(DU.d);
+  if(S.mode==='duel')duelRender();
+ }catch(e){if(e.dead){DU.busy=false;signOut('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.',true);return}}
+ DU.busy=false;
+}
+function duelPhase(){
+ const d=DU.d;if(!d)return 'load';
+ if(d.status==='cancelled')return 'cancelled';
+ if(d.status==='done')return 'result';
+ if(d.status==='waiting'||d.status==='ready')return 'lobby';
+ if(!DU.runSeen)DU.runSeen=Date.now();
+ const mine=myAns().size,opp=oppAns().size;
+ if(mine<d.n)return 'play';
+ if(opp>=d.n||d.status==='done'||Date.now()-DU.runSeen>d.n*d.secs*1000+45000)return 'result';
+ return 'wait';
+}
+function duelRender(){
+ const ph=duelPhase();
+ if(ph===DU.phase){duelUpdate();return}
+ DU.phase=ph;clearTimeout(DU.timer);
+ ({load:()=>{st.innerHTML='<p>Duell wird geladen …</p>'},lobby:duelLobby,play:duelPlay,wait:duelWait,result:duelResult,
+   cancelled:()=>duelExit('Das Duell wurde abgebrochen.')})[ph]();
+}
+function duelUpdate(){                                       // small live updates without rebuilding the screen
+ const o=$('dOpp');if(o)o.innerHTML=oppLine();
+ if(DU.phase==='lobby'){const k=DU.d.status+(DU.d.guest||'');if(k!==DU.lk)duelLobby()}
+}
+function oppLine(){
+ const s=sumOf(oppAns()),n=DU.d?.n||0;
+ return `<span>${esc(oppName())}</span><span class="dbar"><i style="width:${n?s.n/n*100:0}%"></i></span><b>${s.r} ✓</b>`;
+}
+const daysTxt=d=>{const a=[...d].sort((x,y)=>x-y);return a.length>6?`${a.length} Tage (Tag ${a[0]+1}–${a[a.length-1]+1})`:'Tag '+a.map(x=>x+1).join(', ')};
+
+function duelHome(msg){
+ R.key=null;
+ const sel=new Set(DU.cfg?.days||[S.day]);let n=DU.cfg?.n||10,secs=DU.cfg?.secs||10;
+ st.innerHTML=`<span class="tag">Duell · Zwei Personen bekommen dieselben Fragen. Wer mehr Wörter richtig hat, gewinnt. Bei Gleichstand gewinnt, wer schneller war.</span>
+ <p class="ar" style="margin:0">جوج لاعبين، نفس الأسئلة. اللي عرف كتر ديال الكلمات هو اللي ربح.</p>
+ ${msg?`<p class="msg">${esc(msg)}</p>`:''}
+ <div class="dgrid">
+  <section class="dbox"><h3>Neues Duell</h3>
+   <div class="field"><label for="dNick">Dein Name im Duell</label><input id="dNick" maxlength="30" value="${esc(nick())}" autocomplete="nickname"></div>
+   <div class="field"><span>Tage (eins oder mehrere)</span><div class="chips" id="dDays">${Array.from({length:DAYS},(_,d)=>`<button type="button" data-d="${d}" aria-pressed="${sel.has(d)}">${d+1}</button>`).join('')}</div>
+    <div class="row"><button type="button" class="lnk" id="dUpTo">Alle bis Tag ${S.day+1}</button><button type="button" class="lnk" id="dOnly">Nur Tag ${S.day+1}</button></div></div>
+   <div class="field"><span>Fragen</span><div class="pills" id="dN">${[10,15,20].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===n}">${v}</button>`).join('')}</div></div>
+   <div class="field"><span>Zeit pro Frage</span><div class="pills" id="dS">${[6,10,15].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===secs}">${v} s</button>`).join('')}</div></div>
+   <button class="btn" id="dNew" type="button">Duell erstellen</button>
+  </section>
+  <section class="dbox"><h3>Einem Duell beitreten</h3>
+   <form id="dJoinF" class="field"><label for="dCode">Code von deinem Gegner</label>
+    <input id="dCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. K7QXM" style="text-transform:uppercase;letter-spacing:.2em;font-size:22px">
+    <button class="btn" type="submit">Beitreten</button></form>
+   <p class="msg" id="dMsg" hidden></p>
+  </section>
+ </div>`;
+ const chips=$('dDays');
+ const paint=()=>chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.d)));
+ chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);paint()};
+ $('dUpTo').onclick=()=>{sel.clear();for(let d=0;d<=S.day;d++)sel.add(d);paint()};
+ $('dOnly').onclick=()=>{sel.clear();sel.add(S.day);paint()};
+ const pills=(id,set)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+ pills('dN',v=>n=v);pills('dS',v=>secs=v);
+ const say=t=>{const m=$('dMsg');m.hidden=!t;m.textContent=t||''};
+ const keepNick=()=>{const v=$('dNick').value.trim();if(v){S.nick=v.slice(0,30);saveLocal()}};
+ $('dNew').onclick=async e=>{
+  keepNick();if(!sel.size){say('Bitte mindestens einen Tag wählen.');return}
+  e.target.disabled=true;
+  try{DU.cfg={days:[...sel].sort((a,b)=>a-b),n,secs};const d=await createDuel(DU.cfg);duelOpen(d.id)}
+  catch(err){say(navigator.onLine?'Duell erstellen hat nicht geklappt: '+err.message:'Für ein Duell brauchst du Internet.');e.target.disabled=false}
+ };
+ $('dJoinF').onsubmit=async e=>{
+  e.preventDefault();keepNick();const code=$('dCode').value.trim().toUpperCase();
+  if(code.length!==5){say('Der Code hat 5 Zeichen.');return}
+  try{const d=await joinDuel(code);duelOpen(d.id)}
+  catch(err){say(err.code==='P0002'||/duel_not_found/.test(err.message)?'Kein offenes Duell mit diesem Code. Ist der Code richtig, und ist es nicht dein eigenes Duell?':navigator.onLine?'Beitreten hat nicht geklappt: '+err.message:'Für ein Duell brauchst du Internet.')}
+ };
+}
+async function createDuel(cfg){
+ await fresh();
+ for(let t=0;t<5;t++){
+  const code=Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
+  try{const r=await sbf('/rest/v1/duels',{method:'POST',headers:{Prefer:'return=representation'},
+    body:JSON.stringify({code,host:me(),host_name:nick(),days:cfg.days,n:cfg.n,secs:cfg.secs,seed:Math.random()*2147483647|0})});return r[0]}
+  catch(e){if(e.status!==409)throw e}
+ }
+ throw new Error('Kein freier Code gefunden.');
+}
+async function joinDuel(code){await fresh();return sbf('/rest/v1/rpc/join_duel',{method:'POST',body:JSON.stringify({p_code:code,p_name:nick()})})}
+const duelLink=c=>location.origin+location.pathname+'?duell='+c;
+
+function duelLobby(){
+ const d=DU.d,host=isHost(),joined=!!d.guest;R.key=null;DU.lk=d.status+(d.guest||'');
+ st.innerHTML=`<span class="tag">Duell · ${esc(daysTxt(d.days))} · ${d.n} Fragen · ${d.secs} s pro Frage</span>
+ ${host?`<div class="dcode"><span>Code</span><b>${esc(d.code)}</b></div>
+  <div class="row"><button class="btn" id="dShare" type="button">Link schicken</button><button class="btn alt" id="dCopy" type="button">Code kopieren</button></div>`:''}
+ <div class="vs"><div><small>Du</small><b>${esc(host?d.host_name:d.guest_name||nick())}</b></div><span>gegen</span>
+  <div><small>Gegner</small><b>${joined?esc(oppName()):'<span class="wait">wartet …</span>'}</b></div></div>
+ <p class="msg">${host?(joined?`${esc(oppName())} ist da. Starte, wenn ihr bereit seid.`:'Schick den Code oder den Link an deinen Gegner. Sobald er beitritt, kannst du starten.'):`Warte, bis ${esc(d.host_name)} das Duell startet …`}</p>
+ <div class="row">${host?`<button class="btn g" id="dStart" type="button" ${joined?'':'disabled'}>Start</button><button class="btn alt" id="dCancel" type="button">Abbrechen</button>`:`<button class="btn alt" id="dLeave" type="button">Verlassen</button>`}</div>`;
+ if(host){
+  $('dShare').onclick=async()=>{const url=duelLink(d.code),text=`Duell im B1-Wortschatz! Code: ${d.code}`;
+   try{if(navigator.share){await navigator.share({title:'B1 Wortschatz Duell',text,url});return}}catch(e){if(e.name==='AbortError')return}
+   try{await navigator.clipboard.writeText(text+'\n'+url);$('dShare').textContent='Link kopiert ✓'}catch(e){}};
+  $('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText(d.code);$('dCopy').textContent='Kopiert ✓'}catch(e){}};
+  $('dStart').onclick=async e=>{e.target.disabled=true;try{await fresh();await sbf('/rest/v1/duels?id=eq.'+d.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'running'})});duelTick()}catch(err){e.target.disabled=false}};
+  $('dCancel').onclick=async()=>{try{await fresh();await sbf('/rest/v1/duels?id=eq.'+d.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'cancelled'})})}catch(e){}duelExit()};
+ }else $('dLeave').onclick=()=>duelExit();
+}
+
+function duelPlay(){
+ const d=DU.d;if(!DU.qs)DU.qs=duelQs(d);
+ const q=myAns().size;
+ if(q===0&&!DU.cd){DU.cd=true;let c=3;R.key=null;
+  const tick=()=>{if(DU.phase!=='play')return;if(c===0){duelAsk(0);return}
+   st.innerHTML=`<div class="dcount"><small>Gleich geht's los</small><b>${c}</b><span>gegen ${esc(oppName())}</span></div>`;c--;DU.timer=setTimeout(tick,1000)};
+  tick();return}
+ duelAsk(q);
+}
+function duelAsk(q){
+ const d=DU.d,it=DU.qs[q];if(!it){duelRender();return}
+ const w=W[it.i],key=it.dir?2:0;let answered=false;const t0=performance.now();
+ st.innerHTML=`<div class="dhead"><span class="tag">Frage <b>${q+1}</b> / ${d.n}</span><span class="tag">Du: <b>${sumOf(myAns()).r} ✓</b></span></div>
+ <div class="dopp" id="dOpp">${oppLine()}</div>
+ <div class="tbar"><i id="dT" style="animation-duration:${d.secs}s"></i></div>
+ <span class="tag">${it.dir?'Was bedeutet das auf Arabisch?':'Welches deutsche Wort passt?'}</span>
+ <p class="big ${it.dir?'':'ar'}" style="${it.dir?'':'text-align:start'}">${esc(it.dir?w[0]:w[2])}</p>
+ <div class="opts">${it.opts.map((o,k)=>`<button class="opt ${it.dir?'ar':''}" data-o="${o}"><span class="kn">${k+1}</span>${esc(W[o][key])}</button>`).join('')}</div>`;
+ const bs=[...st.querySelectorAll('.opt')];
+ const finish=b=>{
+  if(answered)return;answered=true;clearTimeout(DU.timer);
+  const ms=Math.min(d.secs*1000,Math.round(performance.now()-t0)),ok=!!b&&+b.dataset.o===it.i;
+  bs.forEach(o=>o.disabled=true);$('dT').style.animationPlayState='paused';
+  if(b)b.classList.add(ok?'ok':'no');bs.find(o=>+o.dataset.o===it.i).classList.add('ok');
+  const row={duel_id:d.id,q,correct:ok,ms};DU.local.set(q,{...row,user_id:me()});DU.pending.push(row);duelTick();
+  DU.timer=setTimeout(()=>{if(DU.phase!=='play')return;q+1<d.n?duelAsk(q+1):duelRender()},ok?600:1300);
+ };
+ bs.forEach(b=>b.onclick=()=>finish(b));
+ R.key=k=>{if(k>='1'&&k<='4'&&bs[+k-1]){finish(bs[+k-1]);return 1}};
+ DU.timer=setTimeout(()=>finish(null),d.secs*1000);
+}
+function duelWait(){
+ R.key=null;const s=sumOf(myAns());
+ st.innerHTML=`<div class="dcount"><small>Fertig! Du hast</small><b>${s.r} / ${DU.d.n}</b><span>Warte auf ${esc(oppName())} …</span></div><div class="dopp" id="dOpp">${oppLine()}</div>`;
+}
+function duelResult(){
+ duelStop();R.key=null;
+ const d=DU.d,m=myAns(),o=oppAns(),a=sumOf(m),b=sumOf(o);
+ const win=a.r>b.r||(a.r===b.r&&a.ms<b.ms),draw=a.r===b.r&&a.ms===b.ms;
+ if(isHost()&&d.status==='running')sbf('/rest/v1/duels?id=eq.'+d.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'done'})}).catch(()=>{});
+ const sec=ms=>(ms/1000).toFixed(1)+' s';
+ st.innerHTML=`<div class="dres ${draw?'':win?'win':'lose'}"><b>${draw?'Unentschieden!':win?'Du hast gewonnen! 🏆':`${esc(oppName())} hat gewonnen`}</b>
+  <span class="ar">${draw?'تعادل!':win?'ربحتي!':'خسرتي هاد المرة، عاود!'}</span></div>
+ <div class="vs score"><div><small>Du</small><b>${a.r}</b><span>${sec(a.ms)}</span></div><span>:</span><div><small>${esc(oppName())}</small><b>${b.r}</b><span>${b.n<d.n?`${b.n}/${d.n} beantwortet`:sec(b.ms)}</span></div></div>
+ ${a.r===b.r&&!draw?'<p class="note">Gleich viele richtig: Die schnellere Zeit entscheidet.</p>':''}
+ <table class="stack found drev"><thead><tr><th>Wort</th><th>Arabisch</th><th>Du</th><th>${esc(oppName())}</th></tr></thead><tbody>
+ ${(DU.qs||duelQs(d)).map((it,q)=>{const w=W[it.i],x=m.get(q),y=o.get(q);const mk=v=>v?(v.correct?'<span class="okm">✓</span>':'<span class="nom">✗</span>'):'–';
+  return `<tr><td class="w">${esc(w[0])}</td><td class="art"><span class="ar">${esc(w[2])}</span></td><td class="mk">${mk(x)}</td><td class="mk">${mk(y)}</td></tr>`}).join('')}
+ </tbody></table>
+ <div class="row"><button class="btn" id="dAgain" type="button">Revanche</button><button class="btn alt" id="dHome" type="button">Neues Duell</button></div>`;
+ $('dAgain').onclick=async e=>{e.target.disabled=true;try{DU.cfg={days:d.days,n:d.n,secs:d.secs};const nd=await createDuel(DU.cfg);duelOpen(nd.id)}catch(err){e.target.disabled=false}};
+ $('dHome').onclick=()=>{DU.cfg={days:d.days,n:d.n,secs:d.secs};duelExit()};
+ S.duel=null;saveLocal();
+}
+function duelMode(){
+ if(!A){duelHome('Bitte zuerst anmelden.');return}
+ if(DU.id){DU.phase='';if(!DU.poll)DU.poll=setInterval(duelTick,1200);duelRender();duelTick();return}
+ if(S.duel){duelOpen(S.duel);st.innerHTML='<p>Duell wird geladen …</p>';return}
+ duelHome();
+}
+async function duelFromLink(code){
+ S.mode='duel';saveLocal();setUI();
+ try{const d=await joinDuel(code);duelOpen(d.id);duelRender()}
+ catch(err){go();duelHome(err.code==='P0002'||/duel_not_found/.test(err.message)?`Das Duell ${code} ist nicht mehr offen.`:'Beitreten hat nicht geklappt: '+err.message)}
+}
+R.duel=duelMode;
+function go(){done=false;R.key=null;resetArm=false;if(S.mode!=='duel')duelStop();statsEl.hidden=S.mode==='duel';(R[S.mode]||R.list)();stats()}
 function setUI(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode))}
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveLocal();setUI();go();
  const top=$('stats').getBoundingClientRect().top;if(top<0)$('stats').scrollIntoView({block:'start',behavior:'smooth'})};
