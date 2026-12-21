@@ -48,7 +48,8 @@ h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:70
     <div class="flag" aria-hidden="true"><i style="background:#000"></i><i style="background:#d2001a"></i><i style="background:#ffcf1f"></i></div>
     <h1>Goethe B1 Wortschatz</h1>
    </div>
-   <button class="syncb" id="syncBtn" type="button"><i></i><span id="syncTxt">Konto</span></button>
+   <div class="hbtns"><button class="syncb dashb" id="dashBtn" type="button" aria-label="Fortschritt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Fortschritt</span></button>
+   <button class="syncb" id="syncBtn" type="button"><i></i><span id="syncTxt">Konto</span></button></div>
   </div>
   <p class="sub" id="sub">Die Wortliste von Goethe/ÖSD · 80 Wörter pro Tag · mit arabischer Bedeutung · <span class="ar">كلمات مستوى B1</span></p>
   <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
@@ -270,6 +271,44 @@ td.mk{text-align:center;width:4em}
  .drev td.mk{grid-area:mk1;width:auto}.drev td.mk:last-child{grid-area:mk2}
  .dopp>span:first-child{max-width:30vw}
 }
+/* ---------- Fortschritt ---------- */
+.stats[hidden],#ygAr[hidden]{display:none}
+.hbtns{display:flex;gap:8px;flex:none}
+.dashb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dashb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#15171c}
+.hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.hero>b{font-size:clamp(44px,10vw,72px);line-height:1}.hero span{color:var(--mute)}.hero span b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.tile{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile small{color:var(--mute);font-size:13px}.tile b{font-size:28px;line-height:1.15}.tile span{color:var(--mute);font-size:13px}
+.panel{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h3{margin:0;font-size:17px}
+.lv3{background:var(--ok)}.lv2{background:color-mix(in srgb,var(--ok) 62%,var(--bg))}.lv1{background:color-mix(in srgb,var(--ok) 32%,var(--bg))}.lv0{background:var(--line)}
+.stack100{display:flex;gap:2px;height:22px}
+.stack100 i{min-width:4px}.stack100 i:first-child{border-radius:6px 0 0 6px}.stack100 i:last-child{border-radius:0 6px 6px 0}.stack100 i:only-child{border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend b{color:var(--ink)}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:4px}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;outline-offset:2px}
+.col small{font-size:10px;color:var(--mute);white-space:nowrap;height:14px}
+.cbar{width:min(100%,26px);display:flex;flex-direction:column;gap:2px;min-height:0}
+.cbar i{display:block;min-height:2px}.cbar i:first-child{border-radius:4px 4px 0 0}
+.cr{background:var(--ok)}.cw{background:color-mix(in srgb,var(--mute) 55%,var(--bg))}
+.col:nth-child(odd) small{visibility:hidden}.col:last-child small{visibility:visible}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.heat button{border:0;border-radius:10px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--ink)}
+.heat b{font-size:15px}.heat small{font-size:11px;opacity:.85}
+.h0{background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line)}.h1{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.h2{background:color-mix(in srgb,var(--ok) 26%,var(--bg))}
+.h3{background:color-mix(in srgb,var(--ok) 38%,var(--bg))}.h4{background:color-mix(in srgb,var(--ok) 52%,var(--bg))}.h5{background:var(--ok)!important;color:var(--bg)!important}
+.legend .h0{box-shadow:inset 0 0 0 1px var(--mute)}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;max-width:260px;box-shadow:0 6px 20px #0005}
+@media (max-width:720px){
+ .dashb span{display:none}.dashb{padding:6px 9px}
+ .cols{height:140px;gap:2px}
+ .panel{padding:14px}
+}
 </style>
 <main>
  <div class="wrap">
@@ -287,6 +326,11 @@ dialog::backdrop{background:#000a}
 .dx{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
 .db{padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 #ygw{min-height:360px}
+/* Arabic line under the video */
+.ygar{display:flex;flex-direction:column;gap:4px}
+#ygAr{margin:0;min-height:2.4em;overflow-wrap:anywhere;font-size:22px;line-height:1.5;text-align:center;background:var(--card);border-radius:12px;padding:8px 12px;transition:opacity .2s}
+#ygAr.busy{opacity:.45}
+#ygAr:empty::before{content:'…';color:var(--mute)}
 #ygf{display:block;width:100%;height:min(520px,62vh);border:0;border-radius:12px;background:#fff}
 .login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .login[hidden]{display:none}
@@ -301,6 +345,7 @@ dialog::backdrop{background:#000a}
  <div class="dh"><h2 id="ygTitle">YouGlish</h2><button class="dx" type="button" data-close aria-label="Schließen">×</button></div>
  <div class="db">
   <div id="ygw"><iframe id="ygf" title="YouGlish-Videos" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="ygar" id="ygArBox"><label class="chk"><input type="checkbox" id="ygArOn"> Arabische Übersetzung der Untertitel</label><p id="ygAr" class="ar" lang="ar" dir="rtl" aria-live="polite"></p></div>
   <p class="note" id="ygNote">Powered by <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a> · Videos von YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube-Nutzungsbedingungen</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutz</a></p>
  </div>
 </dialog>
@@ -345,6 +390,8 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 let W=[],DAYS=0;
 let M=ls.get('gb1-m',{});          // word index -> level 0..3
 let DT=ls.get('gb1-dt',{});        // day -> time of last change (ms)
+let H=ls.get('gb1-h',{});          // date YYYY-MM-DD -> {t: answers, r: right, l: words newly learned}
+let X=ls.get('gb1-x',{});          // word index -> how often answered wrong
 let S=Object.assign({day:0,mode:'list',hideAr:false},ls.get('gb1-s',{}));
 let A=ls.get('gb1-auth',null);     // Supabase session: {at,rt,exp,uid,email}
 {const c=new URLSearchParams(location.search).get('duell');if(c){try{sessionStorage.setItem('gb1-join',c.trim().toUpperCase().slice(0,5))}catch(e){}history.replaceState(null,'',location.pathname)}}
@@ -354,7 +401,10 @@ let score={r:0,t:0},streak=0,cur=null,last=null,done=false,resetArm=false;
 const lvl=i=>M[i]||0;
 const dayOf=i=>Math.floor(i/PER);
 const dayIdx=d=>{const a=[];for(let i=d*PER;i<Math.min(W.length,(d+1)*PER);i++)a.push(i);return a};
-function saveLocal(){ls.set('gb1-m',M);ls.set('gb1-dt',DT);ls.set('gb1-s',S)}
+function saveLocal(){ls.set('gb1-m',M);ls.set('gb1-dt',DT);ls.set('gb1-s',S);ls.set('gb1-h',H);ls.set('gb1-x',X)}
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function logDay(ok,newlyLearned){const k=today(),h=H[k]||(H[k]={t:0,r:0,l:0});if(ok!=null){h.t++;if(ok)h.r++}h.l+=newlyLearned||0}
+const canon=o=>JSON.stringify(Object.keys(o||{}).sort().map(k=>[k,o[k]]));
 function changed(i){DT[dayOf(i)]=Date.now();saveLocal();schedulePush()}
 
 /* ---------- Konto + Sync (Supabase) ---------- */
@@ -384,6 +434,8 @@ function merge(remote){
  for(let d=0;d<DAYS;d++){
   if((rdt[d]||0)>(DT[d]||0)){dayIdx(d).forEach(i=>{if(rm[i])M[i]=rm[i];else delete M[i]});DT[d]=rdt[d];took=true}
  }
+ for(const [k,v] of Object.entries(remote?.h||{}))if(!H[k]||(v.t||0)+(v.l||0)>(H[k].t||0)+(H[k].l||0)){H[k]=v;took=true}   // per date: keep the busier record
+ for(const [k,v] of Object.entries(remote?.x||{}))if((v||0)>(X[k]||0)){X[k]=v;took=true}
  return took;
 }
 async function sync(){
@@ -395,9 +447,9 @@ async function sync(){
   const remote=rows?.[0]?.data||null;
   const took=merge(remote);saveLocal();
   if(took){renderDays();stats();if(S.mode==='list')R.list()}
-  const needPush=!remote||JSON.stringify(remote.dt||{})!==JSON.stringify(DT)||JSON.stringify(remote.m||{})!==JSON.stringify(M);
+  const needPush=!remote||canon(remote.dt)!==canon(DT)||canon(remote.m)!==canon(M)||canon(remote.h)!==canon(H)||canon(remote.x)!==canon(X);
   if(needPush)await sbf('/rest/v1/progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
-   body:JSON.stringify({user_id:A.uid,data:{v:2,m:M,dt:DT},updated_at:new Date().toISOString()})});
+   body:JSON.stringify({user_id:A.uid,data:{v:3,m:M,dt:DT,h:H,x:X},updated_at:new Date().toISOString()})});
   const t=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   setSync('on','Gespeichert '+t);syncMsg('Alles gespeichert um '+t+'.');
  }catch(e){
@@ -423,7 +475,7 @@ $('loginForm').onsubmit=async e=>{
  btn.disabled=true;lm.hidden=false;lm.textContent='Anmelden …';
  try{
   const j=await sbf('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
-  if(ls.get('gb1-uid',null)!==j.user.id){M={};DT={};saveLocal()}   // other person on this device: start clean
+  if(ls.get('gb1-uid',null)!==j.user.id){M={};DT={};H={};X={};saveLocal()}   // other person on this device: start clean
   setAuth(j);ls.set('gb1-uid',j.user.id);
   $('lgPw').value='';hideLogin();
   if(W.length){renderDays();stats();go()}
@@ -439,7 +491,7 @@ async function signOut(msg,expired){
  clearTimeout(pushT);pushT=null;
  if(!expired&&A){try{await sbf('/auth/v1/logout?scope=local',{method:'POST'})}catch(e){}}
  A=null;localStorage.removeItem('gb1-auth');
- if(!expired){M={};DT={};saveLocal();localStorage.removeItem('gb1-uid');if(W.length){renderDays();stats();go()}}
+ if(!expired){M={};DT={};H={};X={};saveLocal();localStorage.removeItem('gb1-uid');if(W.length){renderDays();stats();go()}}
  setSync('','Konto');$('syncDlg').open&&$('syncDlg').close();
  showLogin(msg);
 }
@@ -472,7 +524,39 @@ function openYG(i){
  const q=ytWord(W[i]);$('ygTitle').textContent='YouGlish: '+q;$('ygDlg').showModal();
  $('ygf').src=YG_URL+'#'+encodeURIComponent(q);
 }
-$('ygDlg').addEventListener('close',()=>{try{$('ygf').contentWindow.postMessage('pause','*')}catch(e){}});
+$('ygDlg').addEventListener('close',()=>{try{$('ygf').contentWindow.postMessage('pause','*')}catch(e){}$('ygAr').textContent=''});
+
+/* Arabic translation of the YouGlish captions: cache on this device, then the shared cache in Supabase, then MyMemory */
+const YG_ORIGIN=new URL(YG_URL).origin;
+const TR=new Map(Object.entries(ls.get('gb1-tr',{})));
+let trLast=0,trQuota=false;
+const ygArOn=$('ygArOn');ygArOn.checked=S.ygAr!==false;
+ygArOn.onchange=()=>{S.ygAr=ygArOn.checked;saveLocal();$('ygAr').hidden=!ygArOn.checked};$('ygAr').hidden=!ygArOn.checked;
+function trKeep(de,ar){TR.delete(de);TR.set(de,ar);while(TR.size>400)TR.delete(TR.keys().next().value);ls.set('gb1-tr',Object.fromEntries(TR))}
+async function translateDe(de){
+ if(TR.has(de))return TR.get(de);
+ if(A){try{await fresh();const r=await sbf('/rest/v1/caption_tr?select=ar&de=eq.'+encodeURIComponent(de));if(r[0]){trKeep(de,r[0].ar);return r[0].ar}}catch(e){}}
+ if(trQuota)throw Object.assign(new Error('quota'),{quota:true});
+ const j=await (await fetch('https://api.mymemory.translated.net/get?langpair=de|ar&q='+encodeURIComponent(de))).json();
+ const ar=String(j?.responseData?.translatedText||'').trim();
+ if(j?.quotaFinished||/MYMEMORY WARNING/i.test(ar)||+j?.responseStatus===429){trQuota=true;throw Object.assign(new Error('quota'),{quota:true})}
+ if(+j?.responseStatus!==200||!ar)throw new Error('translate');
+ trKeep(de,ar);
+ if(A)sbf('/rest/v1/caption_tr',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({de,ar:ar.slice(0,800)})}).catch(()=>{});
+ return ar;
+}
+addEventListener('message',async e=>{
+ if(e.origin!==YG_ORIGIN||e.source!==$('ygf').contentWindow||!e.data||typeof e.data!=='object')return;
+ const out=$('ygAr');
+ if(e.data.yg==='video'){out.textContent='';return}
+ if(e.data.yg!=='cap'||!ygArOn.checked)return;
+ let raw=String(e.data.text);if(/%[0-9A-Fa-f]{2}/.test(raw)){try{raw=decodeURIComponent(raw)}catch(err){raw=unescape(raw)}}   // YouGlish sends escape()-style text
+ const de=raw.replace(/\[\[\[|\]\]\]/g,'').replace(/\s+/g,' ').trim().slice(0,400);
+ if(!de){out.textContent='';return}
+ const my=++trLast;out.classList.add('busy');
+ try{const ar=await translateDe(de);if(my===trLast){out.textContent=ar;out.classList.remove('busy')}}
+ catch(err){if(my===trLast){out.classList.remove('busy');out.textContent=err.quota?'Die Übersetzung hat ihr Tageslimit erreicht. Morgen geht es wieder.':navigator.onLine?'Übersetzung gerade nicht möglich.':'Für die Übersetzung brauchst du Internet.'}}
+});
 
 /* ---------- learning ---------- */
 const formsTxt=w=>w[1]?(/^[-¨]/.test(w[1])?'Plural: '+(w[1]==='-'?'– (wie Singular)':w[1]):w[1]):'';
@@ -483,7 +567,7 @@ function pick(){
  let r=Math.random()*tot;for(let j=0;j<P.length;j++){r-=wt[j];if(r<=0)return last=P[j]}
  return last=P[P.length-1];
 }
-function mark(i,ok){M[i]=Math.max(0,Math.min(3,lvl(i)+(ok?1:-1)));if(!M[i])delete M[i];score.t++;if(ok){score.r++;streak++}else streak=0;changed(i);stats();renderDayBar(S.day)}
+function mark(i,ok){const was=lvl(i);M[i]=Math.max(0,Math.min(3,was+(ok?1:-1)));logDay(ok,was<3&&M[i]===3?1:0);if(!ok)X[i]=(X[i]||0)+1;if(!M[i])delete M[i];score.t++;if(ok){score.r++;streak++}else streak=0;changed(i);stats();renderDayBar(S.day)}
 const learned=d=>dayIdx(d).filter(i=>lvl(i)>=3).length;
 function stats(){
  const P=pool(),m=P.filter(i=>lvl(i)>=3).length,all=W.filter((w,i)=>lvl(i)>=3).length;
@@ -521,7 +605,7 @@ list(){
  $('hideAr').onchange=e=>{S.hideAr=e.target.checked;saveLocal();R.list()};
  $('toCards').onclick=()=>{S.mode='cards';setUI();go()};
  const ak=$('allKnown');let akArm=false;
- ak.onclick=()=>{if(!akArm){akArm=true;ak.textContent='Sicher? Nochmal klicken';return}P.forEach(i=>M[i]=3);changed(P[0]);renderDayBar(S.day);stats();R.list()};
+ ak.onclick=()=>{if(!akArm){akArm=true;ak.textContent='Sicher? Nochmal klicken';return}logDay(null,P.filter(i=>lvl(i)<3).length);P.forEach(i=>M[i]=3);changed(P[0]);renderDayBar(S.day);stats();R.list()};
  const rs=$('rs');rs.onclick=()=>{if(!resetArm){resetArm=true;rs.textContent='Wirklich zurücksetzen? Nochmal klicken';return}P.forEach(i=>delete M[i]);resetArm=false;changed(P[0]);renderDayBar(S.day);stats();R.list()};
  st.querySelectorAll('.lw').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;S.mode='cards';setUI();R.cards(true)});
  R.key=null;
@@ -802,9 +886,110 @@ async function duelFromLink(code){
  try{const d=await joinDuel(code);duelOpen(d.id);duelRender()}
  catch(err){go();duelHome(err.code==='P0002'||/duel_not_found/.test(err.message)?`Das Duell ${code} ist nicht mehr offen.`:'Beitreten hat nicht geklappt: '+err.message)}
 }
+/* ---------- Fortschritt: dashboard ---------- */
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const fmtDate=k=>{const [y,m,d]=k.split('-');return `${+d}.${+m}.`};
+function studyStreak(){
+ let n=0;const d=new Date();
+ if(!(H[today(d)]?.t||H[today(d)]?.l))d.setDate(d.getDate()-1);      // today not started yet: count up to yesterday
+ while(H[today(d)]?.t||H[today(d)]?.l){n++;d.setDate(d.getDate()-1)}
+ return n;
+}
+function lastDays(n){const out=[];const d=new Date();d.setDate(d.getDate()-n+1);for(let i=0;i<n;i++){const k=today(d);out.push([k,H[k]||{t:0,r:0,l:0}]);d.setDate(d.getDate()+1)}return out}
+function dashDuels(){
+ const box=$('dDuel');if(!box)return;
+ if(!A){box.innerHTML='<p class="note">Melde dich an, um deine Duelle zu sehen.</p>';return}
+ (async()=>{
+  try{
+   await fresh();
+   const ds=await sbf('/rest/v1/duels?select=id,host,guest,n,created_at&status=in.(done,running)&guest=not.is.null&order=created_at.desc&limit=60');
+   if(!ds.length){box.innerHTML='<p class="note">Noch keine Duelle gespielt. Fordere jemanden heraus! ⚔️</p>';return}
+   const ans=await sbf('/rest/v1/duel_answers?select=duel_id,user_id,correct,ms&duel_id=in.('+ds.map(d=>d.id).join(',')+')');
+   let w=0,l=0,u=0,played=0;
+   for(const d of ds){
+    const mine=ans.filter(a=>a.duel_id===d.id&&a.user_id===me()),opp=ans.filter(a=>a.duel_id===d.id&&a.user_id!==me());
+    if(mine.length<d.n||opp.length<d.n)continue;                       // only finished duels count
+    played++;const s=x=>x.reduce((o,a)=>(o.r+=a.correct?1:0,o.ms+=a.ms,o),{r:0,ms:0}),a=s(mine),b=s(opp);
+    if(a.r>b.r||(a.r===b.r&&a.ms<b.ms))w++;else if(a.r===b.r&&a.ms===b.ms)u++;else l++;
+   }
+   box.innerHTML=`<div class="tiles"><div class="tile"><small>Gespielt</small><b>${played}</b></div><div class="tile"><small>Gewonnen</small><b>${w}</b></div>
+    <div class="tile"><small>Verloren</small><b>${l}</b></div><div class="tile"><small>Unentschieden</small><b>${u}</b></div></div>
+    ${played?`<p class="note">Siegquote: <b>${pct(w,played)} %</b></p>`:''}`;
+  }catch(e){box.innerHTML='<p class="note">Duelle konnten nicht geladen werden (offline?).</p>'}
+ })();
+}
+R.prog=function(){
+ R.key=null;
+ const lv=[0,0,0,0];W.forEach((w,i)=>lv[Math.min(3,lvl(i))]++);
+ const learnedAll=lv[3],daysDone=Array.from({length:DAYS},(_,d)=>learned(d)===dayIdx(d).length).filter(Boolean).length;
+ const d30=lastDays(30),t30=d30.reduce((a,[,h])=>a+h.t,0),r30=d30.reduce((a,[,h])=>a+h.r,0);
+ const d14=lastDays(14),max14=Math.max(1,...d14.map(([,h])=>h.t)),l14=d14.reduce((a,[,h])=>a+(h.l||0),0);
+ const tod=H[today()]||{t:0,r:0,l:0},streakDays=studyStreak();
+ const left=W.length-learnedAll,pace=l14/14;
+ let prog='';
+ if(!left)prog='Du hast alle Wörter gelernt. Glückwunsch! 🎉';
+ else if(pace>0){const days=Math.ceil(left/pace),end=new Date();end.setDate(end.getDate()+days);
+  prog=`In deinem Tempo der letzten 14 Tage (≈ ${pace<10?pace.toFixed(1):Math.round(pace)} Wörter pro Tag) bist du am <b>${end.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}</b> fertig.`}
+ else prog='Lerne ein paar Tage, dann zeigt dir die App hier, wann du fertig bist.';
+ const seg=[[3,'Gelernt','lv3'],[2,'Fast','lv2'],[1,'Angefangen','lv1'],[0,'Neu','lv0']];
+ const hard=Object.entries(X).map(([i,c])=>[+i,c]).filter(([i])=>W[i]&&lvl(i)<3).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const step=f=>f>=1?'h5':f>=.75?'h4':f>=.5?'h3':f>=.25?'h2':f>0?'h1':'h0';
+ st.innerHTML=`<div class="dhead"><span class="tag">Dein Fortschritt</span><span class="tag ar">التقدّم ديالك</span></div>
+ <div class="hero"><b>${learnedAll}</b><span>von ${W.length} Wörtern gelernt · <b>${pct(learnedAll,W.length)} %</b></span></div>
+ <div class="tiles">
+  <div class="tile"><small>Tage fertig</small><b>${daysDone}</b><span>von ${DAYS}</span></div>
+  <div class="tile"><small>Lern-Serie</small><b>${streakDays}</b><span>${streakDays===1?'Tag':'Tage'} am Stück</span></div>
+  <div class="tile"><small>Heute</small><b>${tod.t}</b><span>Antworten · ${tod.l||0} neu gelernt</span></div>
+  <div class="tile"><small>Trefferquote</small><b>${t30?pct(r30,t30)+' %':'–'}</b><span>letzte 30 Tage</span></div>
+ </div>
+
+ <section class="panel"><h3>Stand aller Wörter</h3>
+  <div class="stack100" role="img" aria-label="${seg.map(([k,n])=>`${n}: ${lv[k]}`).join(', ')}">
+   ${seg.filter(([k])=>lv[k]).map(([k,n,c])=>`<i class="${c}" style="flex:${lv[k]}" data-tip="${n}: ${lv[k]} Wörter (${pct(lv[k],W.length)} %)" tabindex="0"></i>`).join('')}</div>
+  <div class="legend">${seg.map(([k,n,c])=>`<span><i class="${c}"></i>${n} <b>${lv[k]}</b></span>`).join('')}</div>
+  <p class="note">Ein Wort ist „gelernt“, wenn du es dreimal hintereinander gewusst hast.</p>
+ </section>
+
+ <section class="panel"><h3>Letzte 14 Tage</h3>
+  <div class="cols" role="img" aria-label="Antworten pro Tag, letzte 14 Tage">
+   ${d14.map(([k,h])=>`<div class="col" tabindex="0" data-tip="${fmtDate(k)}: ${h.t} Antworten, ${h.r} richtig${h.t?` (${pct(h.r,h.t)} %)`:''}${h.l?`, ${h.l} neu gelernt`:''}">
+     <div class="cbar" style="height:${h.t/max14*100}%">${h.t-h.r?`<i class="cw" style="flex:${h.t-h.r}"></i>`:''}${h.r?`<i class="cr" style="flex:${h.r}"></i>`:''}</div>
+     <small>${k===today()?'heute':fmtDate(k)}</small></div>`).join('')}
+  </div>
+  <div class="legend"><span><i class="cr"></i>Richtig</span><span><i class="cw"></i>Falsch</span></div>
+  <details><summary>Als Tabelle</summary><table><thead><tr><th>Datum</th><th>Antworten</th><th>Richtig</th><th>Neu gelernt</th></tr></thead><tbody>
+   ${d14.slice().reverse().map(([k,h])=>`<tr><td>${fmtDate(k)}</td><td>${h.t}</td><td>${h.r}</td><td>${h.l||0}</td></tr>`).join('')}</tbody></table></details>
+ </section>
+
+ <section class="panel"><h3>Prognose</h3><p style="margin:0">${prog}</p></section>
+
+ <section class="panel"><h3>Alle ${DAYS} Tage</h3>
+  <div class="heat">${Array.from({length:DAYS},(_,d)=>{const a=dayIdx(d),l=learned(d),f=l/a.length;
+   return `<button class="${step(f)}" data-day="${d}" data-tip="Tag ${d+1}: ${l} von ${a.length} gelernt" aria-label="Tag ${d+1}: ${l} von ${a.length} gelernt"><b>${d+1}</b><small>${pct(l,a.length)}%</small></button>`}).join('')}</div>
+  <div class="legend"><span><i class="h0"></i>0 %</span><span><i class="h2"></i>25–50 %</span><span><i class="h4"></i>75 %+</span><span><i class="h5"></i>fertig</span></div>
+  <p class="note">Tippe auf einen Tag, um seine Wörter zu öffnen.</p>
+ </section>
+
+ <section class="panel"><h3>Schwierige Wörter</h3>
+  ${hard.length?`<table class="stack found"><tbody>${hard.map(([i,c])=>`<tr><td class="w">${esc(W[i][0])}<small>${c}× falsch · Tag ${dayOf(i)+1}</small></td><td class="art"><span class="ar">${esc(W[i][2])}</span></td><td class="acts">${sayBtn(i,1)} ${ygBtn(i,1)}</td></tr>`).join('')}</tbody></table>`
+   :'<p class="note">Noch keine. Hier erscheinen die Wörter, bei denen du dich am öftesten vertust.</p>'}
+ </section>
+
+ <section class="panel"><h3>Duelle</h3><div id="dDuel"><p class="note">Wird geladen …</p></div></section>`;
+ st.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{S.mode='list';setUI();setDay(+b.dataset.day)});
+ dashDuels();
+};
+/* one shared tooltip for every [data-tip] mark */
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
+function showTip(el){tip.textContent=el.dataset.tip;tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px'}
+['mouseover','focusin'].forEach(ev=>st.addEventListener(ev,e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el)}));
+['mouseout','focusout'].forEach(ev=>st.addEventListener(ev,e=>{if(e.target.closest('[data-tip]'))tip.hidden=true}));
+addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
 R.duel=duelMode;
-function go(){done=false;R.key=null;resetArm=false;if(S.mode!=='duel')duelStop();statsEl.hidden=S.mode==='duel';(R[S.mode]||R.list)();stats()}
-function setUI(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode))}
+function go(){done=false;R.key=null;resetArm=false;if(S.mode!=='duel')duelStop();statsEl.hidden=S.mode==='duel'||S.mode==='prog';tip.hidden=true;(R[S.mode]||R.list)();stats()}
+function setUI(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));$('dashBtn').setAttribute('aria-pressed',S.mode==='prog')}
+$('dashBtn').onclick=()=>{S.mode='prog';saveLocal();setUI();go();scrollTo({top:0,behavior:'smooth'})};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;saveLocal();setUI();go();
  const top=$('stats').getBoundingClientRect().top;if(top<0)$('stats').scrollIntoView({block:'start',behavior:'smooth'})};
 $('days').onclick=e=>{const b=e.target.closest('.day');if(b)setDay(+b.dataset.d)};

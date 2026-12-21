@@ -10,6 +10,11 @@ App: https://goethe-b1-wortschatz.vercel.app/
 - **Supabase** (Projekt `b1-wortschatz`): Anmeldung mit E-Mail und Passwort, Fortschritt in der Tabelle `public.progress` (eine Zeile pro Person, Row Level Security: jede Person sieht nur ihre eigene Zeile). Neue Anmeldungen sind abgeschaltet: Konten legt nur der Admin an.
 - **GitHub Pages** liefert nur `yg.html` für YouGlish aus. Weil das eine andere Adresse ist als die App, kann das YouGlish-Skript die Anmeldung der App nicht lesen. Wer die App über github.io öffnet, wird zu Vercel weitergeleitet.
 
+## Funktionen mit Supabase
+- `progress`: Lernstand, Verlauf pro Tag (für „Fortschritt“) und falsch beantwortete Wörter.
+- `duels`, `duel_answers`, Funktion `join_duel`: Online-Duell für zwei Personen (Beitritt per 5-stelligem Code).
+- `caption_tr`: gemeinsamer Zwischenspeicher für die arabische Übersetzung der YouGlish-Untertitel. Übersetzt wird mit MyMemory (kostenlos, Tageslimit pro Gerät), jeder Satz nur einmal.
+
 ## Neue Person hinzufügen
 Supabase → Authentication → Users → „Add user“ → „Create new user“ → E-Mail und ein Start-Passwort eingeben, „Auto Confirm User“ anhaken. Die Person kann das Passwort danach in der App unter „Konto“ ändern.
 
