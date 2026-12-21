@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goethe B1 Wortschatz</title>
 <script>if(location.hostname.endsWith('github.io'))location.replace('https://goethe-b1-wortschatz.vercel.app/')</script>
-<meta name="description" content="2877 Wörter der Goethe-B1-Wortliste mit arabischer Bedeutung, 80 pro Tag, mit Aussprache und YouGlish.">
+<meta name="description" content="2880 Wörter der Goethe-B1-Wortliste mit arabischer Bedeutung, 80 pro Tag, mit Aussprache und YouGlish.">
 <meta name="theme-color" content="#15171c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -92,6 +92,7 @@ main{padding:20px 0 56px}
 .tag{font-size:14px;color:var(--mute)}
 .big{font-size:clamp(28px,6vw,46px);line-height:1.1;font-weight:700;margin:0;overflow-wrap:anywhere}
 .forms{color:var(--mute);font-size:17px;margin:0}
+td.w small.prep,.prep{color:var(--ink)}.prep b{font-weight:600}small.prep{display:block}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:60px;font-size:19px;text-align:center}
 .opt.ar{font-size:22px}
@@ -591,7 +592,9 @@ function renderDayBar(d){const b=document.querySelector(`.day[data-d="${d}"]`);i
 function setDay(d){S.day=Math.max(0,Math.min(DAYS-1,d));last=null;saveLocal();document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===S.day));document.querySelector(`.day[data-d="${S.day}"]`)?.scrollIntoView({block:'nearest',inline:'center'});go()}
 const sayBtn=(i,small)=>`<button class="${small?'say':'btn alt'}" type="button" data-say="${i}" aria-label="Aussprache anhören">${small?'🔊':'🔊 Hören'}</button>`;
 const ygBtn=(i,small)=>`<button class="${small?'yg':'btn alt'}" type="button" data-yg="${i}" aria-label="In YouGlish-Videos anhören">${small?'▶':'▶ YouGlish'}</button>`;
-const full=i=>{const w=W[i];return `<p><b>${esc(w[0])}</b>${regTag(w)} · <span class="ar">${esc(w[2])}</span></p>${formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}${w[3]?`<p class="forms">${esc(w[3])}</p>`:''}`};
+/* Verb + preposition (+ case) with Arabic meaning, from the list of verbs with prepositions */
+const prepHTML=(w,tag)=>w[8]&&w[8].length?w[8].map(([de,ar])=>`<${tag} class="forms prep"><b lang="de">${esc(de)}</b> · <span class="ar" lang="ar" dir="rtl">${esc(ar)}</span></${tag}>`).join(''):'';
+const full=i=>{const w=W[i];return `<p><b>${esc(w[0])}</b>${regTag(w)} · <span class="ar">${esc(w[2])}</span></p>${formsTxt(w)?`<p class="forms">${esc(formsTxt(w))}</p>`:''}${w[3]?`<p class="forms">${esc(w[3])}</p>`:''}${prepHTML(w,'p')}`};
 /* Example sentence (Tatoeba, CC-BY) with Arabic: from Tatoeba when it has one, else machine-translated and cached */
 function exHL(i,de){
  const w=W[i],toks=new Set();
@@ -620,7 +623,7 @@ list(){
  st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">Tag ${S.day+1}: ${P.length} Wörter lesen und lernen · tippe auf ein Wort für die Lernkarte</span>
  <label class="chk"><input type="checkbox" id="hideAr" ${S.hideAr?'checked':''}> Arabisch verdecken</label></div>
  <table class="stack words"><thead><tr><th>#</th><th>Wort</th><th>Arabisch</th><th>Hören</th><th>Stand</th></tr></thead><tbody>
- ${P.map(i=>{const w=W[i];return `<tr><td class="n">${i+1}</td><td class="w"><button class="lw" data-i="${i}" style="all:unset;cursor:pointer">${esc(w[0])}</button>${regTag(w)}${formsTxt(w)?`<small>${esc(formsTxt(w))}</small>`:''}${w[3]?`<small>${esc(w[3])}</small>`:''}</td><td class="art ${S.hideAr?'hide':''}"><span class="ar">${esc(w[2])}</span></td><td class="acts">${sayBtn(i,1)} ${ygBtn(i,1)}</td><td class="dots">${[1,2,3].map(n=>`<i class="${lvl(i)>=n?'on':''}"></i>`).join('')}</td></tr>`}).join('')}
+ ${P.map(i=>{const w=W[i];return `<tr><td class="n">${i+1}</td><td class="w"><button class="lw" data-i="${i}" style="all:unset;cursor:pointer">${esc(w[0])}</button>${regTag(w)}${formsTxt(w)?`<small>${esc(formsTxt(w))}</small>`:''}${w[3]?`<small>${esc(w[3])}</small>`:''}${prepHTML(w,'small')}</td><td class="art ${S.hideAr?'hide':''}"><span class="ar">${esc(w[2])}</span></td><td class="acts">${sayBtn(i,1)} ${ygBtn(i,1)}</td><td class="dots">${[1,2,3].map(n=>`<i class="${lvl(i)>=n?'on':''}"></i>`).join('')}</td></tr>`}).join('')}
  </tbody></table>
  <div class="row"><button class="btn" id="toCards">Mit Lernkarten üben →</button><button class="btn alt" id="allKnown">Alle als gelernt markieren</button><button class="btn alt" id="rs">Tag zurücksetzen</button></div>`;
  $('hideAr').onchange=e=>{S.hideAr=e.target.checked;saveLocal();R.list()};
@@ -639,7 +642,7 @@ cards(keep){
  <div class="row">${sayBtn(i)}${ygBtn(i)}</div>
  <span class="kbd">Leertaste: umdrehen · 1 = Nochmal · 2 = Gewusst</span>`;
  const fl=$('fl');
- const flip=()=>{if(shown)return;shown=true;fl.innerHTML=`<span class="ar">${esc(w[2])}</span><span class="big" style="font-size:24px">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${w[3]?`<span class="forms">${esc(w[3])}</span>`:''}${hasSyn(i)?`<span class="forms">Synonym: ${esc(w[5][0])}</span>`:''}${exampleHTML(i)}`;fillExample(fl,i);$('rate').hidden=false};
+ const flip=()=>{if(shown)return;shown=true;fl.innerHTML=`<span class="ar">${esc(w[2])}</span><span class="big" style="font-size:24px">${esc(w[0])}</span>${formsTxt(w)?`<span class="forms">${esc(formsTxt(w))}</span>`:''}${w[3]?`<span class="forms">${esc(w[3])}</span>`:''}${prepHTML(w,'span')}${hasSyn(i)?`<span class="forms">Synonym: ${esc(w[5][0])}</span>`:''}${exampleHTML(i)}`;fillExample(fl,i);$('rate').hidden=false};
  fl.onclick=flip;
  const rate=ok=>{if(!shown)return;mark(i,ok);R.cards()};
  $('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);

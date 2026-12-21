@@ -1,6 +1,6 @@
 # Goethe B1 Wortschatz – App
 
-2877 Wörter der Goethe/ÖSD-B1-Wortliste mit arabischer Bedeutung, 80 pro Tag (36 Tage).
+2880 Wörter der Goethe/ÖSD-B1-Wortliste mit arabischer Bedeutung, 80 pro Tag (36 Tage).
 Lernkarten, Quiz in beide Richtungen, Schreiben, Suche, deutsche Aussprache und YouGlish-Videos direkt in der App.
 
 App: https://goethe-b1-wortschatz.vercel.app/
@@ -16,7 +16,8 @@ App: https://goethe-b1-wortschatz.vercel.app/
 - `caption_tr`: gemeinsamer Zwischenspeicher für die arabische Übersetzung der YouGlish-Untertitel. Übersetzt wird mit MyMemory (kostenlos, Tageslimit pro Gerät), jeder Satz nur einmal.
 
 ## Wortdaten (`words.json`)
-Jeder Eintrag: `[Wort, Formen, Arabisch, Hinweis, Region, [Synonym], Beispielsatz, Beispiel auf Arabisch]`.
+Jeder Eintrag: `[Wort, Formen, Arabisch, Hinweis, Region, [Synonym], Beispielsatz, Beispiel auf Arabisch, [[Verb + Präposition + Kasus, Arabisch]]]` (das letzte Feld nur bei Verben mit Präposition).
+- Verben mit Präpositionen nach der PONS-Liste „Verben mit Präpositionen“: 111 Verbindungen (Präposition und Kasus) mit arabischer Bedeutung. Die drei Verben, die in der B1-Liste fehlten (sich beziehen, hindern, zusehen), stehen am Ende, damit der gespeicherte Lernstand gleich bleibt.
 - Synonyme aus OpenThesaurus (LGPL), von Hand geprüft; 2144 Wörter haben eines.
 - Beispielsätze aus Tatoeba (CC BY 2.0 FR); fehlt die arabische Übersetzung, übersetzt die App sie beim ersten Anzeigen und speichert sie in `caption_tr`.
 - Ein Wort gilt als „gelernt“ nach drei richtigen Antworten; hat es ein Synonym, muss die dritte im Synonym-Quiz sein.
