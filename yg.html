@@ -17,8 +17,13 @@ body{margin:0;background:#fff;color:#15171c;font:16px/1.5 Lexend,system-ui,sans-
 const word=()=>decodeURIComponent(location.hash.slice(1));
 const fail=t=>{document.getElementById('w').innerHTML='<p class="msg"></p>';document.querySelector('.msg').textContent=t};
 let widget=null;
+// Captions are public video text; the app shows an Arabic translation under the video.
+const post=m=>{try{parent.postMessage(m,'*')}catch(e){}};
 window.onYouglishAPIReady=function(){
- try{widget=new YG.Widget('w',{components:92,autoStart:1,captionSize:22,restrictionMode:0});if(word())widget.fetch(word(),'German')}
+ try{widget=new YG.Widget('w',{components:92,autoStart:1,captionSize:22,restrictionMode:0,events:{
+   onCaptionChange:e=>post({yg:'cap',text:String(e.caption||''),id:e.id}),
+   onVideoChange:()=>post({yg:'video'})}});
+  if(word())widget.fetch(word(),'German')}
  catch(e){fail('YouGlish konnte nicht starten.')}
 };
 addEventListener('hashchange',()=>{if(widget&&word())widget.fetch(word(),'German')});
