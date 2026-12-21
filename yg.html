@@ -11,22 +11,34 @@ body{margin:0;background:#fff;color:#15171c;font:16px/1.5 Lexend,system-ui,sans-
 </style>
 </head>
 <body>
+<p class="msg" id="help" hidden>YouGlish lädt nicht? Wenn unten ein Captcha („Ich bin ein Mensch“) erscheint, bestätige es. Sonst öffne <a id="ygLink" href="https://youglish.com" target="_blank" rel="noopener">YouGlish direkt</a>, bestätige dort das Captcha und versuche es danach hier noch einmal.</p>
 <div id="w"></div>
 <script>
 // Runs inside a sandboxed frame of the app: no access to the app's storage or login.
 const word=()=>decodeURIComponent(location.hash.slice(1));
 const fail=t=>{document.getElementById('w').innerHTML='<p class="msg"></p>';document.querySelector('.msg').textContent=t};
-let widget=null;
+let widget=null,stuck=null;
 // Captions are public video text; the app shows an Arabic translation under the video.
 const post=m=>{try{parent.postMessage(m,'*')}catch(e){}};
+// YouGlish asks for a captcha after many searches. Its widget keeps that page hidden behind "Loading",
+// so after a while without a video we show the page (with the captcha) and a direct link.
+const ok=()=>{clearTimeout(stuck);stuck=null;document.getElementById('help').hidden=true};
+function watch(){clearTimeout(stuck);stuck=setTimeout(()=>{
+ const w=document.getElementById('w');
+ w.querySelectorAll('.ygProgress').forEach(e=>e.style.display='none');
+ w.querySelectorAll('.ygPanel').forEach(e=>e.style.display='block');
+ w.querySelectorAll('iframe.ygFrame').forEach(f=>{if(f.offsetHeight<300)f.style.height='520px'});
+ const a=document.getElementById('ygLink');a.href='https://youglish.com/pronounce/'+encodeURIComponent(word())+'/german';
+ document.getElementById('help').hidden=false},12000)}
 window.onYouglishAPIReady=function(){
  try{widget=new YG.Widget('w',{components:92,autoStart:1,captionSize:22,restrictionMode:0,events:{
-   onCaptionChange:e=>post({yg:'cap',text:String(e.caption||''),id:e.id}),
-   onVideoChange:()=>post({yg:'video'})}});
-  if(word())widget.fetch(word(),'German')}
+   onFetchDone:ok,
+   onCaptionChange:e=>{ok();post({yg:'cap',text:String(e.caption||''),id:e.id})},
+   onVideoChange:()=>{ok();post({yg:'video'})}}});
+  if(word()){watch();widget.fetch(word(),'German')}}
  catch(e){fail('YouGlish konnte nicht starten.')}
 };
-addEventListener('hashchange',()=>{if(widget&&word())widget.fetch(word(),'German')});
+addEventListener('hashchange',()=>{if(widget&&word()){watch();widget.fetch(word(),'German')}});
 addEventListener('message',e=>{if(e.data==='pause'){try{widget&&widget.pause&&widget.pause()}catch(err){}}});
 </script>
 <script src="https://youglish.com/public/emb/widget.js" async onerror="fail('YouGlish ist gerade nicht erreichbar (keine Internetverbindung?).')"></script>
